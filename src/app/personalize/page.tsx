@@ -1,0 +1,176 @@
+'use client';
+
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+import { Check, Palette, Building, ShoppingCart, HeartPulse, Sparkles } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import { cn } from '@/lib/utils';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  DialogDescription
+} from "@/components/ui/dialog";
+import { ContactForm } from '@/components/contact-form';
+
+const siteTypes = [
+  { id: 'medical', name: 'Medical', icon: HeartPulse },
+  { id: 'ecommerce', name: 'E-commerce', icon: ShoppingCart },
+  { id: 'corporate', name: 'Corporate', icon: Building },
+  { id: 'portfolio', name: 'Portfolio', icon: Sparkles },
+];
+
+const colorPalettes = [
+  { id: 'space', name: 'Space Blue', bg: 'bg-[#121417]', primary: 'bg-[#A699D1]', text: 'text-white' },
+  { id: 'forest', name: 'Forest Green', bg: 'bg-[#1a2e28]', primary: 'bg-[#56f2a3]', text: 'text-white' },
+  { id: 'sand', name: 'Desert Sand', bg: 'bg-[#fdf6e3]', primary: 'bg-[#dc3545]', text: 'text-black' },
+  { id: 'mono', name: 'Monochrome', bg: 'bg-white', primary: 'bg-black', text: 'text-black' },
+];
+
+const WebsitePreview = ({ type, palette }) => {
+  const selectedType = siteTypes.find(t => t.id === type);
+  const selectedPalette = colorPalettes.find(p => p.id === palette);
+
+  return (
+    <motion.div 
+        className="w-full aspect-video rounded-lg shadow-2xl overflow-hidden flex flex-col"
+        style={{ perspective: '1000px' }}
+    >
+        <motion.div
+            className={cn("h-full w-full flex flex-col transition-colors duration-500", selectedPalette?.bg, selectedPalette?.text)}
+            initial={{ rotateX: 20, rotateY: -20, scale: 0.8 }}
+            animate={{ rotateX: 0, rotateY: 0, scale: 1 }}
+            transition={{ type: 'spring', stiffness: 100, damping: 20 }}
+        >
+            {/* Header */}
+            <div className="flex justify-between items-center p-3 border-b border-white/10">
+                <div className="flex items-center gap-2">
+                    {selectedType && <selectedType.icon className="w-4 h-4" />}
+                    <span className="font-bold text-sm">My {selectedType?.name} Site</span>
+                </div>
+                <div className="flex gap-1">
+                    <div className="w-10 h-2 rounded-full bg-white/20"></div>
+                    <div className="w-8 h-2 rounded-full bg-white/20"></div>
+                </div>
+            </div>
+            {/* Body */}
+            <div className="flex-grow p-4 flex gap-4">
+                <div className="w-1/3 space-y-2">
+                    <div className={cn("h-16 rounded", selectedPalette?.primary)}></div>
+                    <div className="h-4 rounded-full bg-white/20"></div>
+                    <div className="h-4 w-2/3 rounded-full bg-white/20"></div>
+                </div>
+                <div className="w-2/3 space-y-2">
+                    <div className="h-4 rounded-full bg-white/20"></div>
+                    <div className="h-4 w-5/6 rounded-full bg-white/20"></div>
+                    <div className="h-4 w-4/6 rounded-full bg-white/20"></div>
+                     <div className="h-4 w-5/6 rounded-full bg-white/20"></div>
+                </div>
+            </div>
+        </motion.div>
+    </motion.div>
+  );
+};
+
+
+export default function PersonalizePage() {
+  const [siteType, setSiteType] = useState('medical');
+  const [colorPalette, setColorPalette] = useState('space');
+
+  return (
+    <div className="min-h-screen bg-black text-white py-24">
+      <div className="container mx-auto px-4">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="text-center mb-16"
+        >
+          <h1 className="text-5xl md:text-7xl font-bold font-headline tracking-tighter">Personalize Your Vision</h1>
+          <p className="mt-4 max-w-2xl mx-auto text-lg text-gray-400">
+            Craft the foundation of your new website. Select a starting point and a color palette to match your brand.
+          </p>
+        </motion.div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+          {/* Controls */}
+          <div className="space-y-12">
+            <div>
+              <h2 className="text-2xl font-bold mb-4 flex items-center gap-3"><Sparkles className="text-primary"/> 1. Choose Your Website's Purpose</h2>
+              <div className="grid grid-cols-2 gap-4">
+                {siteTypes.map((type) => (
+                  <Card
+                    key={type.id}
+                    onClick={() => setSiteType(type.id)}
+                    className={cn(
+                      'cursor-pointer bg-gray-900/50 border-gray-800 hover:border-primary transition-all',
+                      siteType === type.id && 'border-primary ring-2 ring-primary'
+                    )}
+                  >
+                    <CardContent className="p-4 flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <type.icon className={cn("w-6 h-6", siteType === type.id ? 'text-primary' : 'text-gray-400')} />
+                        <span className="font-semibold">{type.name}</span>
+                      </div>
+                      {siteType === type.id && <Check className="w-5 h-5 text-primary" />}
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h2 className="text-2xl font-bold mb-4 flex items-center gap-3"><Palette className="text-primary" /> 2. Select a Color Palette</h2>
+              <div className="grid grid-cols-2 gap-4">
+                {colorPalettes.map((palette) => (
+                  <Card
+                    key={palette.id}
+                    onClick={() => setColorPalette(palette.id)}
+                    className={cn(
+                      'cursor-pointer bg-gray-900/50 border-gray-800 hover:border-primary transition-all',
+                      colorPalette === palette.id && 'border-primary ring-2 ring-primary'
+                    )}
+                  >
+                    <CardContent className="p-4 flex items-center justify-between">
+                       <div className="flex items-center gap-3">
+                        <div className="w-5 h-5 rounded-full" style={{ backgroundColor: palette.primary.replace('bg-','').replace('[','').replace(']','') }}></div>
+                        <span className="font-semibold">{palette.name}</span>
+                       </div>
+                       {colorPalette === palette.id && <Check className="w-5 h-5 text-primary" />}
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </div>
+            
+            <div>
+                <Dialog>
+                    <DialogTrigger asChild>
+                        <Button size="lg" className="w-full text-lg">Happy with your choices? Contact Us!</Button>
+                    </DialogTrigger>
+                    <DialogContent className="sm:max-w-[425px]">
+                        <DialogHeader>
+                        <DialogTitle>Let's build it together</DialogTitle>
+                        <DialogDescription>
+                            Fill out the form below and our team will get back to you to discuss your project.
+                        </DialogDescription>
+                        </DialogHeader>
+                        <div className="py-4">
+                            <ContactForm />
+                        </div>
+                    </DialogContent>
+                </Dialog>
+            </div>
+          </div>
+
+          {/* Preview */}
+          <div className="sticky top-24 h-fit">
+            <WebsitePreview type={siteType} palette={colorPalette} />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

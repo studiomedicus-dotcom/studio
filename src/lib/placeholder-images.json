@@ -1,3 +1,82 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "portfolio-medicare",
+      "description": "Medicare Clinic website preview",
+      "imageUrl": "https://picsum.photos/seed/medicare/600/400",
+      "imageHint": "medical website"
+    },
+    {
+      "id": "portfolio-apollo",
+      "description": "Apollo Pharmacy website preview",
+      "imageUrl": "https://picsum.photos/seed/apollo/600/400",
+      "imageHint": "pharmacy website"
+    },
+    {
+      "id": "portfolio-bushwick",
+      "description": "Bushwick Tea website preview",
+      "imageUrl": "https://picsum.photos/seed/bushwick/600/400",
+      "imageHint": "ecommerce product"
+    },
+    {
+      "id": "portfolio-corporate",
+      "description": "Corporate Solutions Group website preview",
+      "imageUrl": "https://picsum.photos/seed/corporate/600/400",
+      "imageHint": "corporate office"
+    },
+    {
+      "id": "portfolio-modern-clinic",
+      "description": "The Modern Clinic website preview",
+      "imageUrl": "https://picsum.photos/seed/modernclinic/600/400",
+      "imageHint": "modern clinic"
+    },
+    {
+      "id": "portfolio-turkish-towels",
+      "description": "Turkish Towels website preview",
+      "imageUrl": "https://picsum.photos/seed/towels/600/400",
+      "imageHint": "luxury textiles"
+    },
+    {
+      "id": "portfolio-tech-startups",
+      "description": "Tech Startups website preview",
+      "imageUrl": "https://picsum.photos/seed/tech/600/400",
+      "imageHint": "tech startup"
+    },
+    {
+      "id": "client-jane-doe",
+      "description": "Photo of Jane Doe, owner of a photo studio",
+      "imageUrl": "https://picsum.photos/seed/janedoe/100/100",
+      "imageHint": "woman portrait"
+    },
+    {
+      "id": "client-john-smith",
+      "description": "Photo of John Smith, owner of an online shop",
+      "imageUrl": "https://picsum.photos/seed/johnsmith/100/100",
+      "imageHint": "man portrait"
+    },
+    {
+      "id": "client-samantha-ray",
+      "description": "Photo of Samantha Ray, CEO",
+      "imageUrl": "https://picsum.photos/seed/samantharay/100/100",
+      "imageHint": "woman business"
+    },
+    {
+      "id": "team-djordje",
+      "description": "Portrait of Djordje Stojic",
+      "imageUrl": "https://picsum.photos/seed/djordje/400/400",
+      "imageHint": "man developer"
+    },
+    {
+      "id": "team-ana",
+      "description": "Portrait of Ana Petrović",
+      "imageUrl": "https://picsum.photos/seed/ana/400/400",
+      "imageHint": "woman designer"
+    },
+    {
+      "id": "team-marko",
+      "description": "Portrait of Marko Janković",
+      "imageUrl": "https://picsum.photos/seed/marko/400/400",
+      "imageHint": "man glasses"
+    }
+  ]
 }
