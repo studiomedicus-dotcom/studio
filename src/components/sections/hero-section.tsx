@@ -34,18 +34,23 @@ export default function HeroSection() {
             <div className="absolute inset-0 bg-background" />
             <motion.div 
                 className="absolute top-1/4 left-1/4 h-64 w-64 bg-primary/5 rounded-full filter blur-xl"
-                animate={{ scale: [1, 1.5, 1], x: [-50, 50, -50] }}
-                transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
+                animate={{ scale: [1, 1.5, 1], x: [-50, 50, -50], rotate: [0, 180, 360] }}
+                transition={{ duration: 40, repeat: Infinity, ease: "easeInOut" }}
             />
             <motion.div 
                 className="absolute bottom-1/4 right-1/4 h-80 w-80 bg-secondary/10 rounded-full filter blur-2xl"
-                animate={{ scale: [1, 1.2, 1], y: [50, -50, 50] }}
-                transition={{ duration: 25, repeat: Infinity, ease: "easeInOut", delay: 5 }}
+                animate={{ scale: [1, 1.2, 1], y: [50, -50, 50], rotate: [0, -180, -360] }}
+                transition={{ duration: 50, repeat: Infinity, ease: "easeInOut", delay: 5 }}
             />
              <motion.div 
                 className="absolute top-1/2 left-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 border border-border/20 rounded-full"
                 animate={{ rotate: 360 }}
-                transition={{ duration: 40, repeat: Infinity, ease: 'linear' }}
+                transition={{ duration: 60, repeat: Infinity, ease: 'linear' }}
+            />
+             <motion.div 
+                className="absolute top-1/2 left-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 border border-border/10 rounded-full"
+                animate={{ rotate: -360 }}
+                transition={{ duration: 80, repeat: Infinity, ease: 'linear' }}
             />
         </div>
 

@@ -2,12 +2,12 @@
 
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Menu, X, BotMessageSquare } from 'lucide-react';
+import { Menu, X, Hexagon } from 'lucide-react';
 import { useState, useEffect } from 'react';
 
 const Logo = () => (
   <Link href="/" className="flex items-center gap-2" aria-label="Back to Homepage">
-    <BotMessageSquare className="h-8 w-8 text-primary" />
+    <Hexagon className="h-8 w-8 text-primary" />
     <span className="text-xl font-bold tracking-tight text-foreground">
       Medicus Studio
     </span>

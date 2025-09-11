@@ -1,4 +1,4 @@
-import { BotMessageSquare, Linkedin, Instagram, Dribbble, GitMerge } from 'lucide-react';
+import { Hexagon, Linkedin, Instagram, Dribbble, GitMerge } from 'lucide-react';
 import Link from 'next/link';
 
 const socialLinks = [
@@ -14,7 +14,7 @@ export default function Footer() {
       <div className="container mx-auto px-4 py-8 md:px-6">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-2">
-            <BotMessageSquare className="h-6 w-6 text-primary" />
+            <Hexagon className="h-6 w-6 text-primary" />
             <span className="font-semibold">Medicus Studio</span>
           </div>
           <div className="text-center text-sm text-muted-foreground">
