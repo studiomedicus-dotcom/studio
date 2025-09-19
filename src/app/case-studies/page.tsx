@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Zap, Target, BarChart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { Card } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 
 const studies = [
   {
@@ -27,8 +27,23 @@ const studies = [
 
 export default function CaseStudiesPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground py-24">
-      <div className="container mx-auto px-4">
+    <div className="relative min-h-screen w-full overflow-hidden bg-background py-24 text-foreground">
+        {/* Background Animation */}
+        <div className="absolute inset-0 z-0">
+            <div className="absolute inset-0 bg-background" />
+            <motion.div 
+                className="absolute -top-1/4 -left-1/4 h-[500px] w-[500px] bg-primary/5 rounded-full filter blur-3xl opacity-50"
+                animate={{ scale: [1, 1.3, 1], x: [-150, 150, -150], rotate: [0, 180, 0] }}
+                transition={{ duration: 70, repeat: Infinity, ease: "easeInOut" }}
+            />
+            <motion.div 
+                className="absolute -bottom-1/4 -right-1/4 h-[600px] w-[600px] bg-secondary/10 rounded-full filter blur-3xl opacity-60"
+                animate={{ scale: [1, 1.4, 1], y: [150, -150, 150], rotate: [0, -180, 0] }}
+                transition={{ duration: 80, repeat: Infinity, ease: "easeInOut", delay: 7 }}
+            />
+        </div>
+
+      <div className="container mx-auto px-4 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -47,76 +62,81 @@ export default function CaseStudiesPage() {
               key={study.client}
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
+              viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.6, delay: index * 0.2 }}
-              className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center"
             >
-              <div className={`space-y-8 ${index % 2 === 1 ? 'lg:order-last' : ''}`}>
-                <div>
-                  <p className="text-primary font-semibold">{study.client}</p>
-                  <h2 className="text-3xl md:text-4xl font-bold font-headline mt-2">{study.title}</h2>
-                </div>
-                <div className="space-y-6">
-                  <div className="flex gap-4">
-                    <div className="p-3 bg-card/80 rounded-lg h-fit"><Target className="w-6 h-6 text-primary" /></div>
-                    <div>
-                      <h3 className="font-semibold text-lg">Izazov</h3>
-                      <p className="text-muted-foreground mt-1">{study.challenge}</p>
+            <Card className="bg-card/40 backdrop-blur-lg border-border/30 overflow-hidden transition-all duration-300 hover:border-primary/50">
+                <CardContent className="p-0">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 items-center">
+                    <div className={`space-y-8 p-8 md:p-12 ${index % 2 === 1 ? 'lg:order-last' : ''}`}>
+                        <div>
+                        <p className="text-primary font-semibold">{study.client}</p>
+                        <h2 className="text-3xl md:text-4xl font-bold font-headline mt-2">{study.title}</h2>
+                        </div>
+                        <div className="space-y-6">
+                        <div className="flex gap-4">
+                            <div className="p-3 bg-background/50 rounded-lg h-fit"><Target className="w-6 h-6 text-primary" /></div>
+                            <div>
+                            <h3 className="font-semibold text-lg">Izazov</h3>
+                            <p className="text-muted-foreground mt-1">{study.challenge}</p>
+                            </div>
+                        </div>
+                        <div className="flex gap-4">
+                            <div className="p-3 bg-background/50 rounded-lg h-fit"><Zap className="w-6 h-6 text-primary" /></div>
+                            <div>
+                            <h3 className="font-semibold text-lg">Naše rešenje</h3>
+                            <p className="text-muted-foreground mt-1">{study.solution}</p>
+                            </div>
+                        </div>
+                        <div className="flex gap-4">
+                            <div className="p-3 bg-background/50 rounded-lg h-fit"><BarChart className="w-6 h-6 text-primary" /></div>
+                            <div>
+                            <h3 className="font-semibold text-lg">Rezultat</h3>
+                            <p className="text-muted-foreground mt-1">{study.result}</p>
+                            </div>
+                        </div>
+                        </div>
                     </div>
-                  </div>
-                  <div className="flex gap-4">
-                     <div className="p-3 bg-card/80 rounded-lg h-fit"><Zap className="w-6 h-6 text-primary" /></div>
-                    <div>
-                      <h3 className="font-semibold text-lg">Naše rešenje</h3>
-                      <p className="text-muted-foreground mt-1">{study.solution}</p>
+                    <motion.div
+                        className="relative aspect-square lg:aspect-auto lg:h-full min-h-[300px] bg-background/30 p-6 flex items-center justify-center"
+                        initial={{ scale: 0.9, opacity: 0 }}
+                        whileInView={{ scale: 1, opacity: 1 }}
+                        transition={{ duration: 0.5, delay: 0.4 }}
+                        viewport={{ once: true, amount: 0.5 }}
+                    >
+                        <Card
+                            className="w-full max-w-md h-full bg-card/70 shadow-2xl overflow-hidden flex flex-col border-border/50"
+                        >
+                            {/* Header */}
+                            <div className="flex justify-between items-center p-3 border-b border-border/50 bg-background/30">
+                                <div className="flex items-center gap-2">
+                                    <div className="w-3 h-3 rounded-full bg-muted-foreground/30"></div>
+                                    <div className="w-3 h-3 rounded-full bg-muted-foreground/30"></div>
+                                    <div className="w-3 h-3 rounded-full bg-muted-foreground/30"></div>
+                                </div>
+                                <div className="text-xs text-muted-foreground">{study.client}.com</div>
+                            </div>
+                            {/* Body */}
+                            <div className="flex-grow p-6 flex gap-4 bg-background/20">
+                                <div className="w-1/3 space-y-3">
+                                    <div className="h-24 rounded bg-primary/20"></div>
+                                    <div className="h-4 rounded-full bg-muted/70"></div>
+                                    <div className="h-4 w-2/3 rounded-full bg-muted/70"></div>
+                                </div>
+                                <div className="w-2/3 space-y-3">
+                                    <div className="h-4 rounded-full bg-muted/70"></div>
+                                    <div className="h-4 w-5/6 rounded-full bg-muted/70"></div>
+                                    <div className="h-12 rounded bg-primary/20"></div>
+                                    <div className="h-4 w-4/6 rounded-full bg-muted/70"></div>
+                                    <div className="h-4 w-5/6 rounded-full bg-muted/70"></div>
+                                    <div className="h-4 w-3/4 rounded-full bg-muted/70"></div>
+                                </div>
+                            </div>
+                        </Card>
+                    </motion.div>
                     </div>
-                  </div>
-                   <div className="flex gap-4">
-                    <div className="p-3 bg-card/80 rounded-lg h-fit"><BarChart className="w-6 h-6 text-primary" /></div>
-                    <div>
-                      <h3 className="font-semibold text-lg">Rezultat</h3>
-                      <p className="text-muted-foreground mt-1">{study.result}</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <motion.div
-                className="relative aspect-video rounded-2xl p-6"
-                style={{ perspective: '1000px' }}
-                initial={{ rotateY: -15, rotateX: 10, scale: 0.9, opacity: 0 }}
-                whileInView={{ rotateY: 0, rotateX: 0, scale: 1, opacity: 1 }}
-                transition={{ type: 'spring', stiffness: 100, damping: 20 }}
-                viewport={{ once: true, amount: 0.5 }}
-              >
-                  <Card
-                      className="w-full h-full bg-background/50 shadow-2xl overflow-hidden flex flex-col"
-                  >
-                      {/* Header */}
-                      <div className="flex justify-between items-center p-3 border-b border-border/50 bg-card/30">
-                          <div className="flex items-center gap-2">
-                              <div className="w-3 h-3 rounded-full bg-muted-foreground/30"></div>
-                              <div className="w-3 h-3 rounded-full bg-muted-foreground/30"></div>
-                              <div className="w-3 h-3 rounded-full bg-muted-foreground/30"></div>
-                          </div>
-                          <div className="text-xs text-muted-foreground">{study.client}</div>
-                      </div>
-                      {/* Body */}
-                      <div className="flex-grow p-4 flex gap-4">
-                          <div className="w-1/3 space-y-2">
-                              <div className="h-20 rounded bg-primary/20"></div>
-                              <div className="h-3 rounded-full bg-muted"></div>
-                              <div className="h-3 w-2/3 rounded-full bg-muted"></div>
-                          </div>
-                          <div className="w-2/3 space-y-2">
-                              <div className="h-3 rounded-full bg-muted"></div>
-                              <div className="h-3 w-5/6 rounded-full bg-muted"></div>
-                              <div className="h-10 rounded bg-primary/20"></div>
-                              <div className="h-3 w-4/6 rounded-full bg-muted"></div>
-                              <div className="h-3 w-5/6 rounded-full bg-muted"></div>
-                          </div>
-                      </div>
-                  </Card>
-              </motion.div>
+                </CardContent>
+            </Card>
             </motion.div>
           ))}
         </div>
