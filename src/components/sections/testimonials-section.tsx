@@ -1,7 +1,5 @@
 'use client';
 
-import Image from 'next/image';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Card, CardContent } from '@/components/ui/card';
 import { Star } from 'lucide-react';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
@@ -11,25 +9,22 @@ const testimonials = [
     id: 1,
     name: 'Jana Savić',
     company: 'Vlasnica, Lumina foto studio',
-    quote: "Pretvorili su našu viziju u digitalnu stvarnost koja oduzima dah. Rad sa Medicus Studijom nije bio posao, već čisto zadovoljstvo.",
+    quote: "Medicus Studio je transformisao naš online portfolio u umetničko delo. Ne samo da sajt izgleda spektakularno, već je i broj upita za naše usluge porastao za 60%. Njihova sposobnost da spoje estetiku sa funkcionalnošću je bez premca.",
     stars: 5,
-    imageId: 'client-jane-doe',
   },
   {
     id: 2,
     name: 'Petar Petrović',
     company: 'Osnivač, Urban Oasis Shop',
-    quote: 'Rezultati govore sami za sebe. Naša prodaja je eksplodirala, a korisnici obožavaju novi sajt. Intuitivno, brzo i prelepo.',
+    quote: 'Naša online prodaja je porasla za 40% u prva tri meseca nakon redizajna. Sajt nije samo lepši, već je i korisničko iskustvo toliko intuitivno da su se stope konverzije drastično povećale. Apsolutna preporuka!',
     stars: 5,
-    imageId: 'client-john-smith',
   },
   {
     id: 3,
     name: 'Ana Kovačević',
     company: 'CEO, HealthForward',
-    quote: 'Njihova posvećenost detaljima je neverovatna. Nadmašili su sva naša očekivanja i isporučili proizvod koji postavlja nove standarde u industriji.',
+    quote: 'Njihova ekspertiza u zdravstvu je bila ključna. Kreirali su platformu koja ne samo da ispunjava stroge regulatorne zahteve, već i pruža pacijentima iskustvo koje uliva poverenje. Nadmašili su sva očekivanja.',
     stars: 5,
-    imageId: 'client-samantha-ray',
   },
 ];
 
@@ -54,23 +49,11 @@ export default function TestimonialsSection() {
 
         <Carousel opts={{ loop: true }} className="w-full max-w-4xl mx-auto">
           <CarouselContent>
-            {testimonials.map((testimonial) => {
-              const image = PlaceHolderImages.find((img) => img.id === testimonial.imageId);
-              return (
+            {testimonials.map((testimonial) => (
                 <CarouselItem key={testimonial.id}>
                   <div className="p-1">
                     <Card className="bg-background/80 border-border/50">
                       <CardContent className="p-8 md:p-12 flex flex-col items-center text-center">
-                        {image && (
-                           <Image
-                            src={image.imageUrl}
-                            alt={image.description}
-                            data-ai-hint={image.imageHint}
-                            width={80}
-                            height={80}
-                            className="rounded-full mb-6 border-2 border-primary"
-                          />
-                        )}
                         <StarRating rating={testimonial.stars} />
                         <blockquote className="mt-6 text-xl md:text-2xl font-medium leading-relaxed">
                           "{testimonial.quote}"
@@ -83,8 +66,7 @@ export default function TestimonialsSection() {
                     </Card>
                   </div>
                 </CarouselItem>
-              );
-            })}
+              ))}
           </CarouselContent>
           <CarouselPrevious className="left-[-50px] hidden md:inline-flex" />
           <CarouselNext className="right-[-50px] hidden md:inline-flex" />
