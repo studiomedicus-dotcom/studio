@@ -34,7 +34,7 @@ const AuroraBackground = () => (
     >
         <div className="absolute inset-0 bg-background" />
         <motion.div
-            className="absolute top-[-30%] left-[-20%] h-[60%] w-[60%] rounded-full bg-primary/10 filter blur-[150px]"
+            className="absolute top-[-30%] left-[-20%] h-[60%] w-[60%] rounded-full bg-primary/5 filter blur-[150px] opacity-50"
             animate={{ 
                 scale: [1, 1.1, 1, 1.2, 1],
                 x: [0, 50, 0, -50, 0],
@@ -47,7 +47,7 @@ const AuroraBackground = () => (
             }}
         />
         <motion.div
-            className="absolute bottom-[-30%] right-[-20%] h-[70%] w-[70%] rounded-full bg-secondary/15 filter blur-[180px]"
+            className="absolute bottom-[-30%] right-[-20%] h-[70%] w-[70%] rounded-full bg-secondary/10 filter blur-[180px] opacity-50"
             animate={{ 
                 scale: [1, 1.2, 1, 1.1, 1],
                 x: [0, -70, 0, 70, 0],
@@ -61,7 +61,7 @@ const AuroraBackground = () => (
             }}
         />
         <motion.div
-            className="absolute top-1/2 left-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 border border-border/10 rounded-full"
+            className="absolute top-1/2 left-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 border border-border/5 rounded-full"
             animate={{ rotate: 360 }}
             transition={{ duration: 80, repeat: Infinity, ease: 'linear' }}
         />

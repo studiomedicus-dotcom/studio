@@ -161,13 +161,13 @@ export default function Header() {
                 closed: { transition: { staggerChildren: 0.05, staggerDirection: -1 } },
               }}
             >
-              <motion.nav className="flex flex-col items-center gap-8 text-2xl font-medium">
+              <nav className="flex flex-col items-center gap-8 text-2xl font-medium">
                 {navItems.map(item => (
                   <motion.div key={item.href} variants={navItemVariants}>
-                      <Link href={item.href} onClick={() => setIsMenuOpen(false)}>{item.label}</Link>
+                      <Link href={item.href} onClick={() => setIsMenuOpen(false)} className="hover:text-primary transition-colors">{item.label}</Link>
                   </motion.div>
                 ))}
-              </motion.nav>
+              </nav>
               <motion.div className="mt-10" variants={navItemVariants}>
                 <Button asChild size="lg">
                   <Link href="/personalize" onClick={() => setIsMenuOpen(false)}>Započnimo</Link>
