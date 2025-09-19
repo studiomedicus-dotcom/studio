@@ -63,19 +63,19 @@
     {
       "id": "team-djordje",
       "description": "Portrait of Djordje Stojic",
-      "imageUrl": "https://picsum.photos/seed/djordje/400/400",
+      "imageUrl": "https://images.unsplash.com/photo-1556157382-97eda2d62296?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtYW4lMjBkZXZlbG9wZXJ8ZW58MHx8fHwxNzU4ODc2MDc5fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "man developer"
     },
     {
       "id": "team-ana",
       "description": "Portrait of Ana Petrović",
-      "imageUrl": "https://picsum.photos/seed/ana/400/400",
+      "imageUrl": "https://images.unsplash.com/photo-1554151228-14d9def656e4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3b21hbiUyMGRlc2lnbmVyfGVufDB8fHx8MTc1ODg3NjEwN3ww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "woman designer"
     },
     {
       "id": "team-marko",
       "description": "Portrait of Marko Janković",
-      "imageUrl": "https://picsum.photos/seed/marko/400/400",
+      "imageUrl": "https://images.unsplash.com/photo-1574880882894-3aa5839b2f67?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYW4lMjBnbGFzc2VzfGVufDB8fHx8MTc1ODg3NjE0MHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "man glasses"
     }
   ]
