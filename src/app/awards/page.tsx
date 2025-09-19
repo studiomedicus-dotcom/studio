@@ -4,6 +4,13 @@ import { motion } from 'framer-motion';
 import { Card, CardContent } from '@/components/ui/card';
 import { Award } from 'lucide-react';
 
+const AdobeLogo = () => (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 429.3" className="h-full w-full object-contain">
+        <path fill="#FA0F00" d="M318.5 429.3h193.5V0h-193.5zM193.5 0H0v429.3h193.5zM256 166.4L359.1 0h94.9L320.8 216.5 256 166.4z"></path>
+    </svg>
+);
+
+
 const awards = [
   {
     provider: 'Apple',
@@ -31,7 +38,7 @@ const awards = [
     name: 'Creativity Award',
     year: '2022',
     story: 'Adobe je prepoznao našu sposobnost da spojimo umetnost i tehnologiju. Nagrađeni smo za projekat koji je redefinisao vizuelno pripovedanje u digitalnom prostoru, stvarajući nezaboravno iskustvo.',
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/a/ad/Adobe_Corporate_logo.svg'
+    logo: null // We'll render the SVG component instead
   }
 ];
 
@@ -52,7 +59,7 @@ const cardVariants = {
 
 const LogoComponent = ({ provider, logoUrl }) => (
     <div className="flex items-center justify-center h-16 w-16 mb-6 bg-white/90 rounded-2xl p-2 shadow-lg">
-        <img src={logoUrl} alt={`${provider} Logo`} className="h-full w-full object-contain" />
+        {provider === 'Adobe' ? <AdobeLogo /> : <img src={logoUrl} alt={`${provider} Logo`} className="h-full w-full object-contain" />}
     </div>
 );
 
