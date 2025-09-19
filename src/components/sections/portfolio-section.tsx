@@ -51,6 +51,18 @@ const projects = [
     imageId: 'portfolio-tech-startups',
     link: 'https://techstartups.com',
   },
+  {
+    title: 'Eterna Fragrance',
+    description: 'Lansiranje mirisa koje budi čula.',
+    imageId: 'portfolio-eterna-fragrance',
+    link: 'https://eterna-fragrance-launch.lovable.app/',
+  },
+  {
+    title: 'Luxe Audio',
+    description: 'Zvuk koji se vidi i oseća.',
+    imageId: 'portfolio-luxe-audio',
+    link: 'https://luxe-audio.preview.emergentagent.com/',
+  }
 ];
 
 const PortfolioCard = ({ project }: { project: typeof projects[0] }) => {
