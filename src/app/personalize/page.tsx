@@ -81,7 +81,7 @@ export default function PersonalizePage() {
   const [colorPalette, setColorPalette] = useState('space');
 
   return (
-    <div className="min-h-screen bg-black text-white py-16 md:py-24">
+    <div className="min-h-screen bg-background text-foreground py-16 md:py-24">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -89,7 +89,7 @@ export default function PersonalizePage() {
           className="text-center mb-12 md:mb-16"
         >
           <h1 className="text-4xl md:text-7xl font-bold font-headline tracking-tighter">Kreirajte svoje remek-delo.</h1>
-          <p className="mt-4 max-w-2xl mx-auto text-base md:text-lg text-gray-400">
+          <p className="mt-4 max-w-2xl mx-auto text-base md:text-lg text-muted-foreground">
             Svaka velika priča počinje inspiracijom. Definišite osnovu Vašeg digitalnog identiteta i odaberite boje koje govore Vašim jezikom.
           </p>
         </motion.div>
@@ -105,13 +105,13 @@ export default function PersonalizePage() {
                     key={type.id}
                     onClick={() => setSiteType(type.id)}
                     className={cn(
-                      'cursor-pointer bg-gray-900/50 border-gray-800 hover:border-primary transition-all backdrop-blur-sm',
+                      'cursor-pointer bg-card/50 border-gray-800 hover:border-primary transition-all backdrop-blur-sm',
                       siteType === type.id && 'border-primary ring-2 ring-primary'
                     )}
                   >
                     <CardContent className="p-4 flex items-center justify-between">
                       <div className="flex items-center gap-3">
-                        <type.icon className={cn("w-5 h-5 md:w-6 md:h-6", siteType === type.id ? 'text-primary' : 'text-gray-400')} />
+                        <type.icon className={cn("w-5 h-5 md:w-6 md:h-6", siteType === type.id ? 'text-primary' : 'text-muted-foreground')} />
                         <span className="font-semibold text-sm md:text-base">{type.name}</span>
                       </div>
                       {siteType === type.id && <Check className="w-5 h-5 text-primary" />}
@@ -129,7 +129,7 @@ export default function PersonalizePage() {
                     key={palette.id}
                     onClick={() => setColorPalette(palette.id)}
                     className={cn(
-                      'cursor-pointer bg-gray-900/50 border-gray-800 hover:border-primary transition-all backdrop-blur-sm',
+                      'cursor-pointer bg-card/50 border-gray-800 hover:border-primary transition-all backdrop-blur-sm',
                       colorPalette === palette.id && 'border-primary ring-2 ring-primary'
                     )}
                   >
@@ -158,7 +158,7 @@ export default function PersonalizePage() {
                         </DialogDescription>
                         </DialogHeader>
                         <div className="py-4">
-                            <ContactForm />
+                            <ContactForm fromContact={true} />
                         </div>
                     </DialogContent>
                 </Dialog>

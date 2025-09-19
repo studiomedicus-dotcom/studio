@@ -72,7 +72,7 @@ const PricingCard = ({ pkg }) => (
               </DialogDescription>
               </DialogHeader>
               <div className="py-4">
-                  <ContactForm />
+                  <ContactForm packageName={pkg.name} />
               </div>
           </DialogContent>
       </Dialog>
@@ -85,13 +85,13 @@ export default function PricingSection() {
   return (
     <section id="pricing" className="py-20 md:py-32 bg-background">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
+        <div className="text-center mb-12 md:mb-16">
           <h2 className="text-4xl md:text-5xl font-bold font-headline tracking-tighter">Investicija u Vaš uspeh.</h2>
           <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
             Izaberite paket koji raste sa Vama. Svaki plan je početna tačka za nešto izvanredno.
           </p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 max-w-5xl mx-auto items-stretch">
           {packages.map((pkg) => (
             <PricingCard key={pkg.name} pkg={pkg} />
           ))}

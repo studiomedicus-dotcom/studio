@@ -1,6 +1,7 @@
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { sendEmail } from '@/app/actions';
 import { useEffect } from 'react';
 import { useToast } from '@/hooks/use-toast';
@@ -22,26 +23,25 @@ function SubmitButton() {
   );
 }
 
-export function ContactForm() {
-  const [state, formAction] = useFormState(sendEmail, initialState);
+export function ContactForm({ fromContact = false, packageName }: { fromContact?: boolean; packageName?: string }) {
+  const [state, formAction] = useActionState(sendEmail, initialState);
   const { toast } = useToast();
 
   useEffect(() => {
-    if (state.errors) {
-      const errorMessages = Object.values(state.errors).flat().join('\n');
-      if (errorMessages) {
-        toast({
-          title: 'Greška',
-          description: errorMessages,
-          variant: 'destructive',
-        });
-      }
+    const errorMessages = Object.values(state?.errors || {}).flat().join('\n');
+    if (errorMessages) {
+      toast({
+        title: 'Greška',
+        description: errorMessages,
+        variant: 'destructive',
+      });
     }
   }, [state, toast]);
 
   return (
     <form action={formAction} className="space-y-6">
-       <input type="hidden" name="fromContact" value="true" />
+       <input type="hidden" name="fromContact" value={String(fromContact)} />
+       {packageName && <input type="hidden" name="packageName" value={packageName} />}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="space-y-2">
           <Label htmlFor="name">Ime</Label>
