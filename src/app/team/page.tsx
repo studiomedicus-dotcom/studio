@@ -20,7 +20,7 @@ const teamMembers = [
   },
   {
     name: 'Kalina Rakonjac',
-    role: 'Glavni dizajner iskustva',
+    role: 'Glavni dizajner',
     bio: 'Kalina ne dizajnira samo sajtove, ona oblikuje osećanja. Njena sposobnost da pretvori kompleksnost u jednostavnost je ono što naše proizvode čini posebnim.',
     imageId: 'team-ana',
     socials: {
