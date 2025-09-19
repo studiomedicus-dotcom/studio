@@ -3,8 +3,44 @@
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { Button } from '../ui/button';
-import { ArrowRight, Layers } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Card } from '../ui/card';
+
+const AnimatedIllustration = () => (
+    <div className="absolute inset-0 flex items-center justify-center">
+        <motion.div
+            className="relative w-48 h-48"
+            initial="initial"
+            whileInView="animate"
+            viewport={{ once: true, amount: 0.8 }}
+        >
+            <motion.div
+                className="absolute w-full h-full rounded-2xl bg-primary/20"
+                variants={{
+                    initial: { opacity: 0, scale: 0.5, rotate: -30 },
+                    animate: { opacity: 1, scale: 1, rotate: -8, transition: { delay: 0.2, duration: 0.8, ease: "backOut" } }
+                }}
+            />
+            <motion.div
+                className="absolute w-full h-full rounded-2xl bg-secondary/80 border border-border"
+                variants={{
+                    initial: { opacity: 0, scale: 0.5, rotate: 20 },
+                    animate: { opacity: 1, scale: 1, rotate: 4, transition: { delay: 0.4, duration: 0.8, ease: "backOut" } }
+                }}
+            />
+            <motion.div
+                className="absolute w-full h-full rounded-2xl bg-background border-2 border-primary flex items-center justify-center p-4"
+                variants={{
+                    initial: { opacity: 0, y: 40, scale: 0.8 },
+                    animate: { opacity: 1, y: 0, scale: 1, transition: { delay: 0.6, duration: 0.6, ease: "easeOut" } }
+                }}
+            >
+                <div className="w-full h-full border-2 border-dashed border-primary/50 rounded-lg" />
+            </motion.div>
+        </motion.div>
+    </div>
+);
+
 
 export default function CaseStudiesPreview() {
   return (
@@ -33,11 +69,7 @@ export default function CaseStudiesPreview() {
               viewport={{ once: true, amount: 0.5 }}
               transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             >
-              <Card className="absolute w-64 h-64 bg-primary/10 rounded-2xl top-0 left-10 transform -rotate-12"/>
-              <Card className="absolute w-56 h-56 bg-secondary rounded-2xl bottom-0 right-10 transform rotate-12"/>
-              <div className="absolute inset-10 flex items-center justify-center">
-                <Layers className="w-32 h-32 text-primary/30" />
-              </div>
+              <AnimatedIllustration />
             </motion.div>
           </div>
         </div>
