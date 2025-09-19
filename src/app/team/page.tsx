@@ -10,7 +10,7 @@ import Link from 'next/link';
 const teamMembers = [
   {
     name: 'Djordje Stojic',
-    role: 'Osnivač i Glavni arhitekta',
+    role: 'Glavni developer',
     bio: 'Đorđe je vizionar koji spaja kod i umetnost. Njegova opsesija čistom estetikom i savršenim korisničkim iskustvom je srce Medicus Studija.',
     imageId: 'team-djordje',
     socials: {
