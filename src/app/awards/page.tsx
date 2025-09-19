@@ -36,14 +36,15 @@ const awards = [
 ];
 
 const cardVariants = {
-  hidden: { opacity: 0, y: 50, scale: 0.9 },
+  hidden: { opacity: 0, y: 50, scale: 0.9, rotateX: -20 },
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
     scale: 1,
+    rotateX: 0,
     transition: {
       delay: i * 0.2,
-      duration: 0.6,
+      duration: 0.8,
       ease: "easeOut",
     },
   }),
@@ -58,19 +59,19 @@ const LogoComponent = ({ provider, logoUrl }) => (
 
 export default function AwardsPage() {
   return (
-    <div className="relative min-h-screen w-full overflow-hidden bg-background py-24">
+    <div className="relative min-h-screen w-full overflow-hidden bg-background py-24" style={{ perspective: '2000px' }}>
        {/* Background Animation */}
        <div className="absolute inset-0 z-0">
             <div className="absolute inset-0 bg-background" />
             <motion.div 
-                className="absolute top-0 -left-1/4 h-[500px] w-[500px] bg-primary/5 rounded-full filter blur-3xl"
-                animate={{ scale: [1, 1.3, 1], x: [-100, 100, -100], rotate: [0, 180, 0] }}
-                transition={{ duration: 50, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute top-0 -left-1/4 h-[500px] w-[500px] bg-primary/15 rounded-full filter blur-3xl"
+                animate={{ scale: [1, 1.5, 1], x: [-150, 150, -150], rotate: [0, 270, 0] }}
+                transition={{ duration: 40, repeat: Infinity, ease: "easeInOut" }}
             />
             <motion.div 
-                className="absolute bottom-0 -right-1/4 h-[600px] w-[600px] bg-secondary/10 rounded-full filter blur-3xl"
-                animate={{ scale: [1, 1.4, 1], y: [100, -100, 100], rotate: [0, -180, 0] }}
-                transition={{ duration: 60, repeat: Infinity, ease: "easeInOut", delay: 5 }}
+                className="absolute bottom-0 -right-1/4 h-[600px] w-[600px] bg-secondary/20 rounded-full filter blur-3xl"
+                animate={{ scale: [1, 1.6, 1], y: [150, -150, 150], rotate: [0, -270, 0] }}
+                transition={{ duration: 50, repeat: Infinity, ease: "easeInOut", delay: 5 }}
             />
         </div>
 

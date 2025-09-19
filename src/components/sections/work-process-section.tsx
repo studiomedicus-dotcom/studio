@@ -29,23 +29,25 @@ const processSteps = [
 
 const cardVariants = {
   offscreen: {
-    y: 50,
+    y: 100,
     opacity: 0,
+    rotateX: -30,
   },
   onscreen: (i: number) => ({
     y: 0,
     opacity: 1,
+    rotateX: 0,
     transition: {
       type: 'spring',
-      bounce: 0.4,
-      duration: 0.8,
-      delay: i * 0.1,
+      stiffness: 100,
+      damping: 20,
+      delay: i * 0.15,
     },
   }),
   hover: {
-    y: -10,
-    scale: 1.03,
-    transition: { type: 'spring', stiffness: 300 },
+    y: -15,
+    scale: 1.05,
+    transition: { type: 'spring', stiffness: 300, damping: 15 },
   }
 };
 
@@ -59,7 +61,7 @@ export default function WorkProcessSection() {
             Verujemo u proces koji je transparentan, kolaborativan i pre svega, fokusiran na stvaranje izvanrednih rezultata.
           </p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8" style={{ perspective: '2000px' }}>
           {processSteps.map((step, index) => (
             <motion.div
               key={index}
