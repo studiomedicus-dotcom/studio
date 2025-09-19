@@ -68,13 +68,26 @@ const cardVariants = {
   }),
 };
 
-const LogoComponent = ({ provider, logoUrl }: { provider: string, logoUrl: string | null }) => (
-    <div className="flex items-center justify-center h-16 w-16 mb-6 bg-white/90 rounded-2xl p-2 shadow-lg">
-        {provider === 'Adobe' ? <AdobeLogo /> : 
-         provider === 'Google Cloud' ? <GoogleCloudLogo /> : 
-         <img src={logoUrl ?? ''} alt={`${provider} Logo`} className="h-full w-full object-contain" />}
-    </div>
-);
+const LogoComponent = ({ provider, logoUrl }: { provider: string, logoUrl: string | null }) => {
+    const renderLogo = () => {
+        if (provider === 'Adobe') {
+            return <AdobeLogo />;
+        }
+        if (provider === 'Google Cloud') {
+            return <GoogleCloudLogo />;
+        }
+        if (logoUrl) {
+            return <img src={logoUrl} alt={`${provider} Logo`} className="h-full w-full object-contain" />;
+        }
+        return null;
+    };
+
+    return (
+        <div className="flex items-center justify-center h-16 w-16 mb-6 bg-white/90 rounded-2xl p-2 shadow-lg">
+            {renderLogo()}
+        </div>
+    );
+};
 
 
 export default function AwardsPage() {
