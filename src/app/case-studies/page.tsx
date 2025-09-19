@@ -98,39 +98,26 @@ export default function CaseStudiesPage() {
                         </div>
                     </div>
                     <motion.div
-                        className="relative aspect-square lg:aspect-auto lg:h-full min-h-[300px] bg-background/30 p-6 flex items-center justify-center"
+                        className="relative aspect-square lg:aspect-auto lg:h-full min-h-[400px] bg-background/30 p-8 flex items-center justify-center"
                         initial={{ scale: 0.9, opacity: 0 }}
                         whileInView={{ scale: 1, opacity: 1 }}
                         transition={{ duration: 0.5, delay: 0.4 }}
                         viewport={{ once: true, amount: 0.5 }}
                     >
-                        <Card
-                            className="w-full max-w-md h-full bg-card/70 shadow-2xl overflow-hidden flex flex-col border-border/50"
-                        >
-                            {/* Header */}
-                            <div className="flex justify-between items-center p-3 border-b border-border/50 bg-background/30">
-                                <div className="flex items-center gap-2">
-                                    <div className="w-3 h-3 rounded-full bg-muted-foreground/30"></div>
-                                    <div className="w-3 h-3 rounded-full bg-muted-foreground/30"></div>
-                                    <div className="w-3 h-3 rounded-full bg-muted-foreground/30"></div>
-                                </div>
-                                <div className="text-xs text-muted-foreground">{study.client}.com</div>
+                        <Card className="w-full max-w-md h-full bg-card/70 shadow-2xl overflow-hidden flex flex-col border-border/50 p-6 space-y-4">
+                            <div>
+                                <h4 className="font-bold text-primary flex items-center gap-2"><Target className="w-5 h-5" /> Izazov</h4>
+                                <p className="text-muted-foreground mt-2 text-sm">{study.challenge}</p>
                             </div>
-                            {/* Body */}
-                            <div className="flex-grow p-6 flex gap-4 bg-background/20">
-                                <div className="w-1/3 space-y-3">
-                                    <div className="h-24 rounded bg-primary/20"></div>
-                                    <div className="h-4 rounded-full bg-muted/70"></div>
-                                    <div className="h-4 w-2/3 rounded-full bg-muted/70"></div>
-                                </div>
-                                <div className="w-2/3 space-y-3">
-                                    <div className="h-4 rounded-full bg-muted/70"></div>
-                                    <div className="h-4 w-5/6 rounded-full bg-muted/70"></div>
-                                    <div className="h-12 rounded bg-primary/20"></div>
-                                    <div className="h-4 w-4/6 rounded-full bg-muted/70"></div>
-                                    <div className="h-4 w-5/6 rounded-full bg-muted/70"></div>
-                                    <div className="h-4 w-3/4 rounded-full bg-muted/70"></div>
-                                </div>
+                            <div className="border-t border-border/50 my-4"></div>
+                            <div>
+                                <h4 className="font-bold text-primary flex items-center gap-2"><Zap className="w-5 h-5" /> Rešenje</h4>
+                                <p className="text-muted-foreground mt-2 text-sm">{study.solution}</p>
+                            </div>
+                            <div className="border-t border-border/50 my-4"></div>
+                            <div>
+                                <h4 className="font-bold text-primary flex items-center gap-2"><BarChart className="w-5 h-5" /> Rezultat</h4>
+                                <p className="text-muted-foreground mt-2 text-sm">{study.result}</p>
                             </div>
                         </Card>
                     </motion.div>
