@@ -1,3 +1,4 @@
+
 {
   "placeholderImages": [
     {
@@ -9,7 +10,7 @@
     {
       "id": "portfolio-apollo",
       "description": "Apollo Pharmacy website preview",
-      "imageUrl": "https://images.unsplash.com/photo-1585435557343-3c6092b3c869?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwaGFybWFjeSUyMHN0b3JlfGVufDB8fHx8MTc1OTIxODAwNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1622230208995-0f26eba75875?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxQaGFybWFjeXxlbnwwfHx8fDE3NTgzMDQwMTF8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "pharmacy website"
     },
     {
@@ -57,7 +58,7 @@
     {
       "id": "client-ana-kovacevic",
       "description": "Photo of Ana Kovačević, a happy client",
-      "imageUrl": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3b21hbiUyMGJ1c2luZXNzfGVufDB8fHx8MTc1ODg3OTU1N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3b21hbiUyMGJ1c2luZXNzfGVufDB8fHx8MTc1ODg3OTU1N3ww&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "business woman"
     },
     {
@@ -80,3 +81,5 @@
     }
   ]
 }
+
+    
