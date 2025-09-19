@@ -68,15 +68,15 @@
     },
     {
       "id": "team-ana",
-      "description": "Portrait of Ana Petrović",
+      "description": "Portrait of Kalina Rakonjac",
       "imageUrl": "https://images.unsplash.com/photo-1554151228-14d9def656e4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3b21hbiUyMGRlc2lnbmVyfGVufDB8fHx8MTc1ODg3NjEwN3ww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "woman designer"
     },
     {
       "id": "team-marko",
-      "description": "Portrait of Marko Janković",
-      "imageUrl": "https://images.unsplash.com/photo-1574880882894-3aa5839b2f67?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYW4lMjBnbGFzc2VzfGVufDB8fHx8MTc1ODg3NjE0MHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "man glasses"
+      "description": "Portrait of Nađa Miletić",
+      "imageUrl": "https://images.unsplash.com/photo-1544334775-5f08c5283122?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxOXx8QmVhdXRpZnVsJTIwd29tYW4lMjB3aXRoJTIwYmx1ZSUyMGV5ZXN8ZW58MHx8fHwxNzU4MzA4MTAyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman security"
     }
   ]
 }
