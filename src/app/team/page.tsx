@@ -19,9 +19,9 @@ const teamMembers = [
     },
   },
   {
-    name: 'Ana Petrović',
+    name: 'Kalina Rakonjac',
     role: 'Glavni dizajner iskustva',
-    bio: 'Ana ne dizajnira samo sajtove, ona oblikuje osećanja. Njena sposobnost da pretvori kompleksnost u jednostavnost je ono što naše proizvode čini posebnim.',
+    bio: 'Kalina ne dizajnira samo sajtove, ona oblikuje osećanja. Njena sposobnost da pretvori kompleksnost u jednostavnost je ono što naše proizvode čini posebnim.',
     imageId: 'team-ana',
     socials: {
       dribbble: '#',
@@ -29,9 +29,9 @@ const teamMembers = [
     },
   },
   {
-    name: 'Marko Janković',
-    role: 'Maestro interakcija',
-    bio: 'Marko je čarobnjak koji oživljava dizajn. On stvara fluidne animacije i mikro-interakcije koje pretvaraju korišćenje sajta u pravo zadovoljstvo.',
+    name: 'Nađa Miletić',
+    role: 'Sajbersecurity inženjer',
+    bio: 'Nađa je čuvarka našeg digitalnog sveta. Ona gradi neprobojne tvrđave oko podataka, osiguravajući da svaka interakcija bude sigurna i zaštićena.',
     imageId: 'team-marko',
     socials: {
       github: '#',
