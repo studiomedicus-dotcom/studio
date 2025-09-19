@@ -24,14 +24,14 @@ const awards = [
     name: 'Partner of the Year',
     year: '2023',
     story: 'Ova nagrada slavi našu ekspertizu u izgradnji skalabilnih, sigurnih i munjevito brzih rešenja na Google Cloud platformi. Pomerili smo granice mogućeg u cloud-native arhitekturi.',
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg'
+    logo: null
   },
   {
     provider: 'Adobe',
     name: 'Creativity Award',
     year: '2022',
     story: 'Adobe je prepoznao našu sposobnost da spojimo umetnost i tehnologiju. Nagrađeni smo za projekat koji je redefinisao vizuelno pripovedanje u digitalnom prostoru, stvarajući nezaboravno iskustvo.',
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/a/ad/Adobe_Corporate_logo.svg'
+    logo: null
   }
 ];
 
@@ -50,10 +50,31 @@ const cardVariants = {
   }),
 };
 
+const AdobeLogo = () => (
+    <svg viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" className="h-full w-full object-contain">
+        <path d="M19.332 24H23.5L15 0L6.5 24H10.671L12.112 19.818H17.888L19.332 24ZM15 5.5L16.888 16.909H13.112L15 5.5Z" fill="#FF0000"/>
+    </svg>
+);
+
+const GoogleCloudLogo = () => (
+    <svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" className="h-full w-full object-contain">
+        <path d="M432 192C432 121.6 374.4 64 304 64C244.8 64 195.2 104.8 181.6 160.8C169.6 156 156.8 153.6 143.2 153.6C64.8 153.6 0 218.4 0 296.8C0 375.2 64.8 440 143.2 440H424C472.8 440 512 400.8 512 352C512 304.8 475.2 266.4 429.6 264.8C456.8 243.2 472 211.2 472 176C472 168 471.2 160.8 469.6 153.6C459.2 114.4 424 84.8 384 84.8C360.8 84.8 339.2 96.8 325.6 113.6C312.8 100 296 92.8 277.6 92.8C244 92.8 216 116.8 208 147.2C208 152.8 209.6 159.2 212.8 164.8C236 145.6 268 136 304 136C356 136 398.4 171.2 408.8 220C411.2 218.4 413.6 217.6 416 217.6C420.8 217.6 425.6 219.2 429.6 221.6C428.8 204.8 432 192 432 192Z" fill="#4285F4"/>
+    </svg>
+);
+
 const LogoComponent = ({ provider, logoUrl }: { provider: string, logoUrl: string | null }) => {
+    let logo;
+    if (provider === 'Adobe') {
+        logo = <AdobeLogo />;
+    } else if (provider === 'Google Cloud') {
+        logo = <GoogleCloudLogo />;
+    } else if (logoUrl) {
+        logo = <img src={logoUrl} alt={`${provider} Logo`} className="h-full w-full object-contain" />;
+    }
+
     return (
         <div className="flex items-center justify-center h-16 w-16 mb-6 bg-white/90 rounded-2xl p-3 shadow-lg">
-            {logoUrl && <img src={logoUrl} alt={`${provider} Logo`} className="h-full w-full object-contain" />}
+            {logo}
         </div>
     );
 };
