@@ -18,6 +18,8 @@ export async function sendEmail(prevState: any, formData: FormData) {
     message: formData.get('message'),
   });
 
+  const fromContact = formData.get('fromContact') === 'true';
+
   if (!validatedFields.success) {
     return {
       errors: validatedFields.error.flatten().fieldErrors,
@@ -33,5 +35,9 @@ export async function sendEmail(prevState: any, formData: FormData) {
   console.log(`Poruka: ${validatedFields.data.message}`);
   console.log('------------------------------------');
   
-  redirect('/thank-you');
+  if (fromContact) {
+    redirect('/thank-you?fromContact=true');
+  } else {
+    redirect('/thank-you');
+  }
 }

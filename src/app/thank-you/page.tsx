@@ -8,12 +8,12 @@ import { useSearchParams } from 'next/navigation';
 
 export default function ThankYouPage() {
   const searchParams = useSearchParams();
-  const isOrder = searchParams.get('order') === 'true';
+  const fromContact = searchParams.get('fromContact') === 'true';
 
-  const title = isOrder ? 'Vaša porudžbina je potvrđena!' : 'Hvala vam!';
-  const message = isOrder
-    ? "Primili smo vašu porudžbinu i potvrda putem e-pošte je na putu. Naš tim će vas uskoro kontaktirati da započnemo izradu vašeg digitalnog remek-dela."
-    : "Vaša poruka je poslata. Pregledaćemo je i javiti vam se što je pre moguće.";
+  const title = fromContact ? 'Hvala vam!' : 'Vaša porudžbina je potvrđena!';
+  const message = fromContact
+    ? "Vaša poruka je poslata. Pregledaćemo je i javiti vam se što je pre moguće."
+    : "Primili smo vašu porudžbinu i potvrda putem e-pošte je na putu. Naš tim će vas uskoro kontaktirati da započnemo izradu vašeg digitalnog remek-dela.";
 
   return (
     <div className="flex min-h-[calc(100vh-10rem)] items-center justify-center bg-background p-4">

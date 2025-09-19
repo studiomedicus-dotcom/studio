@@ -28,7 +28,6 @@ export function ContactForm() {
 
   useEffect(() => {
     if (state.errors) {
-      // This is a simple way to show errors. For more complex forms, you might map errors to specific fields.
       const errorMessages = Object.values(state.errors).flat().join('\n');
       if (errorMessages) {
         toast({
@@ -42,6 +41,7 @@ export function ContactForm() {
 
   return (
     <form action={formAction} className="space-y-6">
+       <input type="hidden" name="fromContact" value="true" />
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="space-y-2">
           <Label htmlFor="name">Ime</Label>

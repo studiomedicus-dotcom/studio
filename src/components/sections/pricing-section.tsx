@@ -45,7 +45,7 @@ const PricingCard = ({ pkg }) => (
     className={`flex flex-col transition-all duration-300 hover:shadow-primary/10 hover:shadow-2xl hover:-translate-y-2 ${pkg.isHighlighted ? 'border-primary ring-2 ring-primary bg-card/80' : 'bg-card/50'}`}
   >
     <CardHeader className="text-center">
-      <CardTitle className="text-2xl font-bold">{pkg.name}</CardTitle>
+      <CardTitle className="text-xl md:text-2xl font-bold">{pkg.name}</CardTitle>
       <CardDescription className="text-4xl font-headline font-bold text-foreground pt-4">{pkg.price}</CardDescription>
       <p className="text-muted-foreground pt-2">{pkg.description}</p>
     </CardHeader>
@@ -62,7 +62,7 @@ const PricingCard = ({ pkg }) => (
     <CardFooter className="mt-auto">
       <Dialog>
           <DialogTrigger asChild>
-              <Button className="w-full" variant={pkg.isHighlighted ? 'default' : 'outline'}>{pkg.cta}</Button>
+              <Button className="w-full text-base md:text-lg" variant={pkg.isHighlighted ? 'default' : 'outline'}>{pkg.cta}</Button>
           </DialogTrigger>
           <DialogContent className="sm:max-w-[425px]">
               <DialogHeader>
