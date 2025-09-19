@@ -18,7 +18,7 @@ export default function Footer() {
             <span className="font-semibold">Medicus Studio</span>
           </div>
           <div className="text-center text-sm text-muted-foreground">
-            © {new Date().getFullYear()} Medicus Studio. All rights reserved.
+            © {new Date().getFullYear()} Medicus Studio. Sva prava zadržana.
           </div>
           <div className="flex items-center gap-4">
             {socialLinks.map((link) => (

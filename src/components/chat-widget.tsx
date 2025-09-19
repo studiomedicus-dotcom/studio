@@ -35,7 +35,7 @@ export default function ChatWidget() {
       const assistantMessage: Message = { role: 'assistant', content: result.response };
       setMessages((prev) => [...prev, assistantMessage]);
     } catch (error) {
-      const errorMessage: Message = { role: 'assistant', content: "Sorry, I'm having trouble connecting. Please try again later." };
+      const errorMessage: Message = { role: 'assistant', content: "Žao mi je, imam problema sa povezivanjem. Molimo pokušajte ponovo kasnije." };
       setMessages((prev) => [...prev, errorMessage]);
       console.error('AI Chat Error:', error);
     } finally {
@@ -66,8 +66,8 @@ export default function ChatWidget() {
                   <AvatarFallback><Bot/></AvatarFallback>
                 </Avatar>
                 <div>
-                    <CardTitle>AI Support</CardTitle>
-                    <p className="text-sm text-muted-foreground">How can I help you today?</p>
+                    <CardTitle>AI Podrška</CardTitle>
+                    <p className="text-sm text-muted-foreground">Kako vam mogu pomoći danas?</p>
                 </div>
               </CardHeader>
               <CardContent className="flex-grow p-0">
@@ -101,7 +101,7 @@ export default function ChatWidget() {
                 <div className="flex w-full items-center space-x-2">
                   <Input
                     type="text"
-                    placeholder="Ask about our services..."
+                    placeholder="Pitajte o našim uslugama..."
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
                     onKeyPress={(e) => e.key === 'Enter' && handleSend()}

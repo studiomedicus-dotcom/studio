@@ -6,7 +6,7 @@ import { Menu, X, Hexagon } from 'lucide-react';
 import { useState, useEffect } from 'react';
 
 const Logo = () => (
-  <Link href="/" className="flex items-center gap-2" aria-label="Back to Homepage">
+  <Link href="/" className="flex items-center gap-2" aria-label="Nazad na početnu">
     <Hexagon className="h-8 w-8 text-primary" />
     <span className="text-xl font-bold tracking-tight text-foreground">
       Medicus Studio
@@ -17,10 +17,10 @@ const Logo = () => (
 const NavLinks = ({ className, onItemClick }: { className?: string, onItemClick?: () => void }) => (
   <nav className={className}>
     <Link href="/#portfolio" className="hover:text-primary transition-colors" onClick={onItemClick}>Portfolio</Link>
-    <Link href="/case-studies" className="hover:text-primary transition-colors" onClick={onItemClick}>Case Studies</Link>
-    <Link href="/team" className="hover:text-primary transition-colors" onClick={onItemClick}>Our Team</Link>
-    <Link href="/personalize" className="hover:text-primary transition-colors" onClick={onItemClick}>Personalize</Link>
-    <Link href="/#pricing" className="hover:text-primary transition-colors" onClick={onItemClick}>Pricing</Link>
+    <Link href="/case-studies" className="hover:text-primary transition-colors" onClick={onItemClick}>Studije slučaja</Link>
+    <Link href="/team" className="hover:text-primary transition-colors" onClick={onItemClick}>Naš tim</Link>
+    <Link href="/personalize" className="hover:text-primary transition-colors" onClick={onItemClick}>Personalizuj</Link>
+    <Link href="/#pricing" className="hover:text-primary transition-colors" onClick={onItemClick}>Cene</Link>
   </nav>
 );
 
@@ -43,7 +43,7 @@ export default function Header() {
         <div className="hidden md:flex items-center gap-8">
           <NavLinks className="flex items-center gap-6 text-sm font-medium" />
           <Button asChild>
-            <Link href="/personalize">Let's Talk</Link>
+            <Link href="/personalize">Započnimo</Link>
           </Button>
         </div>
         <div className="md:hidden">
@@ -57,7 +57,7 @@ export default function Header() {
           <NavLinks className="flex flex-col items-center gap-6 text-lg font-medium py-4" onItemClick={() => setIsMenuOpen(false)} />
           <div className="flex justify-center">
             <Button asChild>
-              <Link href="/personalize" onClick={() => setIsMenuOpen(false)}>Let's Talk</Link>
+              <Link href="/personalize" onClick={() => setIsMenuOpen(false)}>Započnimo</Link>
             </Button>
           </div>
         </div>

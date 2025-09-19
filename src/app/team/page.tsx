@@ -10,8 +10,8 @@ import Link from 'next/link';
 const teamMembers = [
   {
     name: 'Djordje Stojic',
-    role: 'Lead Developer & Founder',
-    bio: 'With over 8 years of experience in the digital realm, Djordje is the visionary behind Medicus Studio. His passion for clean code and Apple-like aesthetics drives the studio\'s mission.',
+    role: 'Glavni programer i osnivač',
+    bio: 'Sa preko 8 godina iskustva u digitalnom svetu, Đorđe je vizionar iza Medicus Studija. Njegova strast prema čistom kodu i estetici nalik Apple-u pokreće misiju studija.',
     imageId: 'team-djordje',
     socials: {
       linkedin: '#',
@@ -20,8 +20,8 @@ const teamMembers = [
   },
   {
     name: 'Ana Petrović',
-    role: 'Lead UI/UX Designer',
-    bio: 'Ana breathes life into our projects with her intuitive and beautiful designs. She believes that great design is not just what it looks like, but how it feels to interact with.',
+    role: 'Glavni UI/UX dizajner',
+    bio: 'Ana unosi život u naše projekte svojim intuitivnim i prelepim dizajnima. Ona veruje da sjajan dizajn nije samo kako izgleda, već kako se oseća interakcija sa njim.',
     imageId: 'team-ana',
     socials: {
       dribbble: '#',
@@ -30,8 +30,8 @@ const teamMembers = [
   },
   {
     name: 'Marko Janković',
-    role: 'Senior Frontend Developer',
-    bio: 'A master of React and modern web technologies, Marko turns complex designs into pixel-perfect, performant web experiences. He thrives on creating fluid animations and micro-interactions.',
+    role: 'Senior Frontend programer',
+    bio: 'Majstor React-a i modernih web tehnologija, Marko pretvara složene dizajne u piksel-perfektna, performantna web iskustva. On uživa u kreiranju fluidnih animacija i mikro-interakcija.',
     imageId: 'team-marko',
     socials: {
       github: '#',
@@ -72,9 +72,9 @@ export default function TeamPage() {
           transition={{ duration: 0.5 }}
           className="text-center mb-20"
         >
-          <h1 className="text-5xl md:text-7xl font-bold font-headline tracking-tighter">The Minds Behind the Magic</h1>
+          <h1 className="text-5xl md:text-7xl font-bold font-headline tracking-tighter">Umjetnici iza magije</h1>
           <p className="mt-4 max-w-3xl mx-auto text-lg md:text-xl text-muted-foreground">
-            We are a collective of designers, developers, and strategists passionate about building digital experiences that make an impact.
+            Mi smo kolektiv dizajnera, programera i stratega strastvenih u izgradnji digitalnih iskustava koja ostavljaju utisak.
           </p>
         </motion.div>
 

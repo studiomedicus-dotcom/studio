@@ -10,10 +10,10 @@ export default function ThankYouPage() {
   const searchParams = useSearchParams();
   const isOrder = searchParams.get('order') === 'true';
 
-  const title = isOrder ? 'Your Order is Confirmed!' : 'Thank You!';
+  const title = isOrder ? 'Vaša porudžbina je potvrđena!' : 'Hvala vam!';
   const message = isOrder
-    ? "We've received your order and an email confirmation is on its way. Our team will be in touch shortly to begin crafting your digital masterpiece."
-    : "Your message has been sent. We'll review it and get back to you as soon as possible.";
+    ? "Primili smo vašu porudžbinu i potvrda putem e-pošte je na putu. Naš tim će vas uskoro kontaktirati da započnemo izradu vašeg digitalnog remek-dela."
+    : "Vaša poruka je poslata. Pregledaćemo je i javiti vam se što je pre moguće.";
 
   return (
     <div className="flex min-h-[calc(100vh-10rem)] items-center justify-center bg-background p-4">
@@ -36,7 +36,7 @@ export default function ThankYouPage() {
           {message}
         </p>
         <Button asChild size="lg" className="mt-8">
-          <Link href="/">Return to Homepage</Link>
+          <Link href="/">Vratite se na početnu stranicu</Link>
         </Button>
       </motion.div>
     </div>

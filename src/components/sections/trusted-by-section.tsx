@@ -24,7 +24,7 @@ export default function TrustedBySection() {
     <div className="py-16 md:py-24 bg-background">
       <div className="container mx-auto px-4">
         <h3 className="text-center text-sm font-bold uppercase text-muted-foreground tracking-widest mb-12">
-          Trusted by forward-thinking companies
+          Poverenje naprednih kompanija
         </h3>
         <div className="relative w-full overflow-hidden">
           <motion.div

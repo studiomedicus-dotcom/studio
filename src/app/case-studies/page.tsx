@@ -8,19 +8,19 @@ import Link from 'next/link';
 const studies = [
   {
     client: 'Medicare Clinic',
-    title: 'Reimagining Digital Health Access',
-    challenge: 'An outdated user interface was hindering patient engagement and appointment booking, leading to user drop-off.',
-    solution: 'We conducted a full UX/UI overhaul, implementing a patient-centric design with a streamlined booking flow using Next.js for performance and a headless CMS for content flexibility.',
-    result: '40% increase in online appointments and a 60% reduction in user-reported navigation issues.',
-    tags: ['Healthcare', 'UX/UI Redesign', 'Next.js'],
+    title: 'Re-imaginacija digitalnog pristupa zdravlju',
+    challenge: 'Zastareli korisnički interfejs ometao je angažovanje pacijenata i zakazivanje termina, što je dovelo do odustajanja korisnika.',
+    solution: 'Izvršili smo potpunu UX/UI reviziju, implementirajući dizajn usmeren na pacijenta sa pojednostavljenim protokom za zakazivanje koristeći Next.js za performanse i headless CMS za fleksibilnost sadržaja.',
+    result: '40% povećanje online zakazivanja i 60% smanjenje prijavljenih problema sa navigacijom od strane korisnika.',
+    tags: ['Zdravstvo', 'UX/UI Redizajn', 'Next.js'],
   },
   {
     client: 'Bushwick Tea',
-    title: 'Crafting a Premium E-commerce Experience',
-    challenge: 'The brand needed an online store that reflected its premium, artisanal quality, but their existing platform was generic and slow.',
-    solution: 'A bespoke Shopify theme was developed with a focus on immersive visuals and storytelling. We used fluid animations and a mobile-first approach to create a luxury shopping feel.',
-    result: '55% increase in conversion rate and a 30% higher average order value.',
-    tags: ['E-commerce', 'Shopify', 'Branding'],
+    title: 'Kreiranje premium e-commerce iskustva',
+    challenge: 'Brendu je bila potrebna online prodavnica koja odražava njihov premium, zanatski kvalitet, ali njihova postojeća platforma bila je generička i spora.',
+    solution: 'Razvijena je prilagođena Shopify tema sa fokusom na impresivne vizuale i pripovedanje. Koristili smo fluidne animacije i pristup "mobile-first" kako bismo stvorili osećaj luksuzne kupovine.',
+    result: '55% povećanje stope konverzije i 30% veća prosečna vrednost porudžbine.',
+    tags: ['E-commerce', 'Shopify', 'Brendiranje'],
   },
 ];
 
@@ -34,9 +34,9 @@ export default function CaseStudiesPage() {
           transition={{ duration: 0.5 }}
           className="text-center mb-20"
         >
-          <h1 className="text-5xl md:text-7xl font-bold font-headline tracking-tighter">From Vision to Victory</h1>
+          <h1 className="text-5xl md:text-7xl font-bold font-headline tracking-tighter">Od vizije do pobede</h1>
           <p className="mt-4 max-w-3xl mx-auto text-lg md:text-xl text-muted-foreground">
-            Explore how we partner with clients to overcome challenges and deliver tangible results.
+            Istražite kako se udružujemo sa klijentima da bismo prevazišli izazove i isporučili opipljive rezultate.
           </p>
         </motion.div>
 
@@ -59,21 +59,21 @@ export default function CaseStudiesPage() {
                   <div className="flex gap-4">
                     <div className="p-3 bg-card rounded-lg h-fit"><Target className="w-6 h-6 text-primary" /></div>
                     <div>
-                      <h3 className="font-semibold text-lg">The Challenge</h3>
+                      <h3 className="font-semibold text-lg">Izazov</h3>
                       <p className="text-muted-foreground mt-1">{study.challenge}</p>
                     </div>
                   </div>
                   <div className="flex gap-4">
                      <div className="p-3 bg-card rounded-lg h-fit"><Zap className="w-6 h-6 text-primary" /></div>
                     <div>
-                      <h3 className="font-semibold text-lg">Our Solution</h3>
+                      <h3 className="font-semibold text-lg">Naše rešenje</h3>
                       <p className="text-muted-foreground mt-1">{study.solution}</p>
                     </div>
                   </div>
                    <div className="flex gap-4">
                     <div className="p-3 bg-card rounded-lg h-fit"><BarChart className="w-6 h-6 text-primary" /></div>
                     <div>
-                      <h3 className="font-semibold text-lg">The Result</h3>
+                      <h3 className="font-semibold text-lg">Rezultat</h3>
                       <p className="text-muted-foreground mt-1">{study.result}</p>
                     </div>
                   </div>
@@ -126,9 +126,9 @@ export default function CaseStudiesPage() {
           viewport={{ once: true, amount: 0.5 }}
           className="text-center mt-24"
         >
-          <h2 className="text-3xl font-bold">Ready to write your success story?</h2>
+          <h2 className="text-3xl font-bold">Spremni da napišete svoju priču o uspehu?</h2>
           <Button asChild size="lg" className="mt-6 text-lg">
-            <Link href="/personalize">Let's Get Started <ArrowRight className="ml-2 w-5 h-5" /></Link>
+            <Link href="/personalize">Počnimo <ArrowRight className="ml-2 w-5 h-5" /></Link>
           </Button>
         </motion.div>
       </div>

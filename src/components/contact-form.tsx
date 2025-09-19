@@ -17,7 +17,7 @@ function SubmitButton() {
   const { pending } = useFormStatus();
   return (
     <Button type="submit" disabled={pending} className="w-full">
-      {pending ? 'Sending...' : 'Send Message'}
+      {pending ? 'Slanje...' : 'Pošalji poruku'}
     </Button>
   );
 }
@@ -32,7 +32,7 @@ export function ContactForm() {
       const errorMessages = Object.values(state.errors).flat().join('\n');
       if (errorMessages) {
         toast({
-          title: 'Error',
+          title: 'Greška',
           description: errorMessages,
           variant: 'destructive',
         });
@@ -44,21 +44,21 @@ export function ContactForm() {
     <form action={formAction} className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="space-y-2">
-          <Label htmlFor="name">Name</Label>
-          <Input id="name" name="name" placeholder="Your Name" required />
+          <Label htmlFor="name">Ime</Label>
+          <Input id="name" name="name" placeholder="Vaše ime" required />
         </div>
         <div className="space-y-2">
           <Label htmlFor="email">Email</Label>
-          <Input id="email" name="email" type="email" placeholder="your@email.com" required />
+          <Input id="email" name="email" type="email" placeholder="vas@email.com" required />
         </div>
       </div>
       <div className="space-y-2">
-          <Label htmlFor="phone">Phone</Label>
+          <Label htmlFor="phone">Telefon</Label>
           <Input id="phone" name="phone" type="tel" defaultValue="+381601628369" required />
       </div>
       <div className="space-y-2">
-        <Label htmlFor="message">Message</Label>
-        <Textarea id="message" name="message" placeholder="How can we help you?" required rows={5} />
+        <Label htmlFor="message">Poruka</Label>
+        <Textarea id="message" name="message" placeholder="Kako vam možemo pomoći?" required rows={5} />
       </div>
       <SubmitButton />
     </form>

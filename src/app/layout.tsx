@@ -6,8 +6,8 @@ import Footer from '@/components/layout/footer';
 import ChatWidget from '@/components/chat-widget';
 
 export const metadata: Metadata = {
-  title: 'Medicus Studio - Web Design Excellence',
-  description: 'Crafting premium, modern websites for medical institutions, e-commerce, and beyond. Apple-like design, brutalist animations, and unparalleled user experience.',
+  title: 'Medicus Studio - Vrhunski web dizajn',
+  description: 'Kreiramo premium, moderne web sajtove za medicinske ustanove, e-trgovinu i šire. Dizajn nalik Apple-u, brutalističke animacije i neuporedivo korisničko iskustvo.',
 };
 
 export default function RootLayout({
@@ -16,7 +16,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="sr" className="dark">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

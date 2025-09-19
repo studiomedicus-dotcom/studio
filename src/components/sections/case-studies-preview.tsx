@@ -12,14 +12,14 @@ export default function CaseStudiesPreview() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
           <div className="relative z-10">
             <h2 className="text-4xl md:text-5xl font-bold font-headline tracking-tighter">
-              The Blueprint for Success
+              Nacrt za uspeh
             </h2>
             <p className="mt-4 max-w-lg text-lg text-muted-foreground">
-              We go beyond design. Our case studies break down the strategy, execution, and impact of our most transformative projects. Discover the 'why' behind the 'wow'.
+              Idemo dalje od dizajna. Naše studije slučaja raščlanjuju strategiju, izvođenje i uticaj naših najtransformativnijih projekata. Otkrijte "zašto" iza "vau".
             </p>
             <Button asChild size="lg" className="mt-8 text-lg">
               <Link href="/case-studies">
-                Explore Case Studies <ArrowRight className="ml-2 w-5 h-5" />
+                Istražite studije slučaja <ArrowRight className="ml-2 w-5 h-5" />
               </Link>
             </Button>
           </div>

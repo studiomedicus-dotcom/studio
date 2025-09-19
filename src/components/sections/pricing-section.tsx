@@ -7,28 +7,28 @@ const packages = [
   {
     name: 'Startup',
     price: '700€',
-    description: 'For new businesses and personal projects.',
-    features: ['5-Page Website', 'Responsive Design', 'Basic SEO', '1 Month Support'],
+    description: 'Za nove biznise i lične projekte.',
+    features: ['Web sajt od 5 stranica', 'Responzivni dizajn', 'Osnovni SEO', '1 mesec podrške'],
     isHighlighted: false,
-    cta: 'Get Started',
+    cta: 'Započni',
     link: '/checkout/startup',
   },
   {
-    name: 'Professional',
+    name: 'Profesional',
     price: '1500€',
-    description: 'Perfect for growing businesses and e-commerce.',
-    features: ['10-Page Website', 'Custom Design', 'Advanced SEO', 'E-commerce', '3 Months Support'],
+    description: 'Savršeno za rastuće biznise i e-trgovinu.',
+    features: ['Web sajt od 10 stranica', 'Prilagođeni dizajn', 'Napredni SEO', 'E-trgovina', '3 meseca podrške'],
     isHighlighted: true,
-    cta: 'Choose Professional',
+    cta: 'Izaberi Profesional',
     link: '/checkout/professional',
   },
   {
     name: 'Enterprise',
     price: '3500€',
-    description: 'For large-scale applications and custom solutions.',
-    features: ['Unlimited Pages', 'Dedicated Team', 'Full Branding', 'Ongoing Support & SEO'],
+    description: 'Za velike aplikacije i prilagođena rešenja.',
+    features: ['Neograničen broj stranica', 'Posvećen tim', 'Kompletan brending', 'Stalna podrška i SEO'],
     isHighlighted: false,
-    cta: 'Contact Us',
+    cta: 'Kontaktirajte nas',
     link: '/checkout/enterprise',
   },
 ];
@@ -38,9 +38,9 @@ export default function PricingSection() {
     <section id="pricing" className="py-20 md:py-32 bg-card">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold font-headline tracking-tighter">Transparent Pricing, Unmatched Value</h2>
+          <h2 className="text-4xl md:text-5xl font-bold font-headline tracking-tighter">Transparentne cene, neuporediva vrednost</h2>
           <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
-            Choose a plan that scales with your ambition. Prices are not fixed and can be negotiated.
+            Izaberite plan koji se prilagođava vašim ambicijama. Cene nisu fiksne i mogu se pregovarati.
           </p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
@@ -72,7 +72,7 @@ export default function PricingSection() {
             </Card>
           ))}
         </div>
-        <p className="text-center text-muted-foreground mt-8">Need more? We offer add-ons like advanced SEO, branding, and digital marketing.</p>
+        <p className="text-center text-muted-foreground mt-8">Trebate više? Nudimo dodatke kao što su napredni SEO, brendiranje i digitalni marketing.</p>
       </div>
     </section>
   );

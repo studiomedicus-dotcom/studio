@@ -17,17 +17,17 @@ import {
 import { ContactForm } from '@/components/contact-form';
 
 const siteTypes = [
-  { id: 'medical', name: 'Medical', icon: HeartPulse },
+  { id: 'medical', name: 'Medicinski', icon: HeartPulse },
   { id: 'ecommerce', name: 'E-commerce', icon: ShoppingCart },
-  { id: 'corporate', name: 'Corporate', icon: Building },
+  { id: 'corporate', name: 'Korporativni', icon: Building },
   { id: 'portfolio', name: 'Portfolio', icon: Sparkles },
 ];
 
 const colorPalettes = [
-  { id: 'space', name: 'Space Blue', bg: 'bg-[#121417]', primary: 'bg-[#A699D1]', text: 'text-white' },
-  { id: 'forest', name: 'Forest Green', bg: 'bg-[#1a2e28]', primary: 'bg-[#56f2a3]', text: 'text-white' },
-  { id: 'sand', name: 'Desert Sand', bg: 'bg-[#fdf6e3]', primary: 'bg-[#dc3545]', text: 'text-black' },
-  { id: 'mono', name: 'Monochrome', bg: 'bg-white', primary: 'bg-black', text: 'text-black' },
+  { id: 'space', name: 'Svemirsko plava', bg: 'bg-[#121417]', primary: 'bg-[#A699D1]', text: 'text-white' },
+  { id: 'forest', name: 'Šumsko zelena', bg: 'bg-[#1a2e28]', primary: 'bg-[#56f2a3]', text: 'text-white' },
+  { id: 'sand', name: 'Pustinjski pesak', bg: 'bg-[#fdf6e3]', primary: 'bg-[#dc3545]', text: 'text-black' },
+  { id: 'mono', name: 'Monohromatski', bg: 'bg-white', primary: 'bg-black', text: 'text-black' },
 ];
 
 const WebsitePreview = ({ type, palette }) => {
@@ -49,7 +49,7 @@ const WebsitePreview = ({ type, palette }) => {
             <div className="flex justify-between items-center p-3 border-b border-white/10">
                 <div className="flex items-center gap-2">
                     {selectedType && <selectedType.icon className="w-4 h-4" />}
-                    <span className="font-bold text-sm">My {selectedType?.name} Site</span>
+                    <span className="font-bold text-sm">Moj {selectedType?.name} sajt</span>
                 </div>
                 <div className="flex gap-1">
                     <div className="w-10 h-2 rounded-full bg-white/20"></div>
@@ -88,9 +88,9 @@ export default function PersonalizePage() {
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-16"
         >
-          <h1 className="text-5xl md:text-7xl font-bold font-headline tracking-tighter">Personalize Your Vision</h1>
+          <h1 className="text-5xl md:text-7xl font-bold font-headline tracking-tighter">Personalizujte svoju viziju</h1>
           <p className="mt-4 max-w-2xl mx-auto text-lg text-gray-400">
-            Craft the foundation of your new website. Select a starting point and a color palette to match your brand.
+            Izgradite temelj vašeg novog web sajta. Izaberite početnu tačku i paletu boja koja odgovara vašem brendu.
           </p>
         </motion.div>
 
@@ -98,7 +98,7 @@ export default function PersonalizePage() {
           {/* Controls */}
           <div className="space-y-12">
             <div>
-              <h2 className="text-2xl font-bold mb-4 flex items-center gap-3"><Sparkles className="text-primary"/> 1. Choose Your Website's Purpose</h2>
+              <h2 className="text-2xl font-bold mb-4 flex items-center gap-3"><Sparkles className="text-primary"/> 1. Izaberite svrhu vašeg web sajta</h2>
               <div className="grid grid-cols-2 gap-4">
                 {siteTypes.map((type) => (
                   <Card
@@ -122,7 +122,7 @@ export default function PersonalizePage() {
             </div>
 
             <div>
-              <h2 className="text-2xl font-bold mb-4 flex items-center gap-3"><Palette className="text-primary" /> 2. Select a Color Palette</h2>
+              <h2 className="text-2xl font-bold mb-4 flex items-center gap-3"><Palette className="text-primary" /> 2. Izaberite paletu boja</h2>
               <div className="grid grid-cols-2 gap-4">
                 {colorPalettes.map((palette) => (
                   <Card
@@ -148,13 +148,13 @@ export default function PersonalizePage() {
             <div>
                 <Dialog>
                     <DialogTrigger asChild>
-                        <Button size="lg" className="w-full text-lg">Happy with your choices? Contact Us!</Button>
+                        <Button size="lg" className="w-full text-lg">Zadovoljni izborom? Kontaktirajte nas!</Button>
                     </DialogTrigger>
                     <DialogContent className="sm:max-w-[425px]">
                         <DialogHeader>
-                        <DialogTitle>Let's build it together</DialogTitle>
+                        <DialogTitle>Hajde da gradimo zajedno</DialogTitle>
                         <DialogDescription>
-                            Fill out the form below and our team will get back to you to discuss your project.
+                            Popunite formu ispod i naš tim će vas kontaktirati da razgovaramo o vašem projektu.
                         </DialogDescription>
                         </DialogHeader>
                         <div className="py-4">

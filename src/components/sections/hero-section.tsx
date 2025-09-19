@@ -7,7 +7,7 @@ import { ArrowDown } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 const TypingEffect = () => {
-  const text = "We build digital experiences that feel like magic.";
+  const text = "Gradimo digitalna iskustva koja deluju kao magija.";
   const [displayedText, setDisplayedText] = useState("");
   
   useEffect(() => {
@@ -61,15 +61,15 @@ export default function HeroSection() {
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
           <h1 className="font-headline text-5xl font-bold tracking-tighter sm:text-7xl md:text-8xl lg:text-9xl">
-            Design, Elevated.
+            Dizajn, uzdignut.
           </h1>
           <TypingEffect />
           <div className="mt-8 flex justify-center gap-4">
             <Button asChild size="lg" className="text-lg">
-              <Link href="/#portfolio">View Our Work</Link>
+              <Link href="/#portfolio">Pogledajte radove</Link>
             </Button>
             <Button asChild variant="outline" size="lg" className="text-lg">
-              <Link href="/personalize">Start Your Project</Link>
+              <Link href="/personalize">Započnite projekat</Link>
             </Button>
           </div>
         </motion.div>

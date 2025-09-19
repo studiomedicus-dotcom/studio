@@ -9,25 +9,25 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 const testimonials = [
   {
     id: 1,
-    name: 'Jane Doe',
-    company: 'Owner, Lumina Photo Studio',
-    quote: "Medicus Studio transformed our online presence. Their design is clean, elegant, and perfectly captures our brand's essence. The team was a dream to work with.",
+    name: 'Jana Savić',
+    company: 'Vlasnica, Lumina foto studio',
+    quote: "Medicus Studio je transformisao našu online prisutnost. Njihov dizajn je čist, elegantan i savršeno dočarava suštinu našeg brenda. Tim je bio san za saradnju.",
     stars: 5,
     imageId: 'client-jane-doe',
   },
   {
     id: 2,
-    name: 'John Smith',
-    company: 'Founder, Urban Oasis Shop',
-    quote: 'Our sales have seen a significant boost since launching the new site. The user experience is seamless, and the performance is top-notch. Highly recommended!',
+    name: 'Petar Petrović',
+    company: 'Osnivač, Urban Oasis Shop',
+    quote: 'Naša prodaja je značajno porasla od lansiranja novog sajta. Korisničko iskustvo je besprekorno, a performanse su vrhunske. Topla preporuka!',
     stars: 5,
     imageId: 'client-john-smith',
   },
   {
     id: 3,
-    name: 'Samantha Ray',
+    name: 'Ana Kovačević',
     company: 'CEO, HealthForward',
-    quote: 'The level of detail and creativity is astonishing. They understood our complex requirements and delivered a product that exceeded all expectations. True professionals.',
+    quote: 'Nivo detalja i kreativnosti je zapanjujući. Razumeli su naše složene zahteve i isporučili proizvod koji je premašio sva očekivanja. Pravi profesionalci.',
     stars: 5,
     imageId: 'client-samantha-ray',
   },
@@ -46,9 +46,9 @@ export default function TestimonialsSection() {
     <section className="py-20 md:py-32 bg-card">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold font-headline tracking-tighter">Trusted by Innovators</h2>
+          <h2 className="text-4xl md:text-5xl font-bold font-headline tracking-tighter">Poverenje inovatora</h2>
           <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
-            Our clients' success stories are our greatest achievement.
+            Priče o uspehu naših klijenata su naše najveće dostignuće.
           </p>
         </div>
 
