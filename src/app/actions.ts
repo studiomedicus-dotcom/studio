@@ -43,12 +43,6 @@ export async function sendEmail(prevState: any, formData: FormData) {
       react: ContactTemplate({ name, email, phone, message, packageName }),
     });
 
-    if (fromContact === 'true') {
-      redirect('/thank-you?fromContact=true');
-    } else {
-      redirect('/thank-you');
-    }
-
   } catch(error) {
     console.error("Email sending error:", error);
     return {
@@ -56,5 +50,11 @@ export async function sendEmail(prevState: any, formData: FormData) {
         _form: ['Došlo je do greške prilikom slanja emaila. Molimo pokušajte ponovo kasnije.']
       }
     };
+  }
+
+  if (fromContact === 'true') {
+    redirect('/thank-you?fromContact=true');
+  } else {
+    redirect('/thank-you');
   }
 }
