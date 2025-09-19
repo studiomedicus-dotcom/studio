@@ -4,6 +4,7 @@ import TestimonialsSection from '@/components/sections/testimonials-section';
 import TrustedBySection from '@/components/sections/trusted-by-section';
 import PricingSection from '@/components/sections/pricing-section';
 import CaseStudiesPreview from '@/components/sections/case-studies-preview';
+import WorkProcessSection from '@/components/sections/work-process-section';
 
 export default function Home() {
   return (
@@ -11,6 +12,7 @@ export default function Home() {
       <HeroSection />
       <TrustedBySection />
       <PortfolioSection />
+      <WorkProcessSection />
       <CaseStudiesPreview />
       <TestimonialsSection />
       <PricingSection />

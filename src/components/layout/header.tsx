@@ -18,6 +18,7 @@ const NavLinks = ({ className, onItemClick }: { className?: string, onItemClick?
   <nav className={className}>
     <Link href="/#portfolio" className="hover:text-primary transition-colors" onClick={onItemClick}>Portfolio</Link>
     <Link href="/case-studies" className="hover:text-primary transition-colors" onClick={onItemClick}>Studije slučaja</Link>
+    <Link href="/awards" className="hover:text-primary transition-colors" onClick={onItemClick}>Nagrade</Link>
     <Link href="/team" className="hover:text-primary transition-colors" onClick={onItemClick}>Naš tim</Link>
     <Link href="/personalize" className="hover:text-primary transition-colors" onClick={onItemClick}>Personalizuj</Link>
     <Link href="/#pricing" className="hover:text-primary transition-colors" onClick={onItemClick}>Cene</Link>
