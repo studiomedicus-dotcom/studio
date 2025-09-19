@@ -11,14 +11,14 @@ const awards = [
     provider: 'Apple',
     name: 'Apple Design Award',
     year: '2024',
-    story: 'Priznanje za intuitivnost i eleganciju. Naša aplikacija je nagrađena zbog stvaranja iskustva koje se oseća kao prirodni produžetak korisnikovih misli.',
+    story: 'Nagrađeni za kreiranje fluidnih animacija za Apple Watch sajt, postavljajući nove standarde u interaktivnom prikazu proizvoda.',
     logo: 'https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg'
   },
   {
     provider: 'Microsoft',
     name: 'AI for Good Hackathon',
     year: '2023',
-    story: 'Pobedili smo koristeći snagu veštačke inteligencije za rešavanje kompleksnih društvenih problema. Naše rešenje je dokazalo da tehnologija može promeniti svet.',
+    story: 'Pobedničko rešenje koje koristi AI za unapređenje bezbednosnih protokola i zaštitu korisničkih podataka.',
     logo: 'https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg'
   }
 ];
