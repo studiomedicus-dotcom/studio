@@ -43,7 +43,7 @@ export default function PricingSection() {
             Izaberite paket koji raste sa Vama. Svaki plan je početna tačka za nešto izvanredno.
           </p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto items-stretch">
           {packages.map((pkg) => (
             <Card
               key={pkg.name}
@@ -58,13 +58,13 @@ export default function PricingSection() {
                 <ul className="space-y-4">
                   {pkg.features.map((feature) => (
                     <li key={feature} className="flex items-center gap-3">
-                      <Check className="h-5 w-5 text-primary" />
+                      <Check className="h-5 w-5 text-primary shrink-0" />
                       <span>{feature}</span>
                     </li>
                   ))}
                 </ul>
               </CardContent>
-              <CardFooter>
+              <CardFooter className="mt-auto">
                 <Button asChild className="w-full" variant={pkg.isHighlighted ? 'default' : 'outline'}>
                   <Link href={pkg.link}>{pkg.cta}</Link>
                 </Button>

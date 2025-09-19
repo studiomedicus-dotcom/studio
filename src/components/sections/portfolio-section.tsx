@@ -88,9 +88,9 @@ const PortfolioCard = ({ project }: { project: typeof projects[0] }) => {
               />
             </div>
           )}
-          <div className="p-6 flex flex-col flex-grow">
-            <h3 className="text-2xl font-bold">{project.title}</h3>
-            <p className="mt-2 text-muted-foreground">{project.description}</p>
+          <div className="p-4 md:p-6 flex flex-col flex-grow">
+            <h3 className="text-xl md:text-2xl font-bold">{project.title}</h3>
+            <p className="mt-2 text-muted-foreground text-sm md:text-base">{project.description}</p>
             <div className="mt-auto pt-4">
               <Button asChild variant="outline" className="w-full">
                 <a href={project.link} target="_blank" rel="noopener noreferrer">
@@ -109,13 +109,13 @@ export default function PortfolioSection() {
   return (
     <section id="portfolio" className="py-20 md:py-32 bg-background">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
+        <div className="text-center mb-12 md:mb-16">
           <h2 className="text-4xl md:text-5xl font-bold font-headline tracking-tighter">Naša digitalna platna.</h2>
           <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
             Svaki projekat je priča. Svaki piksel je bitan. Ovo su dela koja definišu našu strast prema izvrsnosti.
           </p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {projects.map((project) => (
             <PortfolioCard key={project.title} project={project} />
           ))}

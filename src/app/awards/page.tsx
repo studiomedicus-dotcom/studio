@@ -53,7 +53,7 @@ const cardVariants = {
 const FigmaLogo = () => (
     <svg viewBox="0 0 24 36" fill="none" xmlns="http://www.w3.org/2000/svg" className="h-full w-full object-contain">
         <path d="M12 27a9 9 0 01-9-9v9h9z" fill="#0ACF83"></path>
-        <path d="M3 18a9 9 0 019-9h0a9 9 0 019 9v0a9 9-0 01-9 9h0a9 9 0 01-9-9z" fill="#A259FF"></path>
+        <path d="M3 18a9 9 0 019-9h0a9 9 0 019 9v0a9 9 0 01-9 9h0a9 9 0 01-9-9z" fill="#A259FF"></path>
         <path d="M3 9a9 9 0 019-9h0a9 9 0 019 9v0a9 9 0 01-9 9h-9V9z" fill="#F24E1E"></path>
         <path d="M12 9a9 9 0 019 9v9a9 9 0 01-9-9V9z" fill="#FF7262"></path>
         <path d="M12 0a9 9 0 019 9h-9V0z" fill="#1ABCFE"></path>
@@ -108,11 +108,11 @@ export default function AwardsPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-20"
+          className="text-center mb-16 md:mb-20"
         >
-          <Award className="mx-auto h-16 w-16 text-primary mb-4" />
-          <h1 className="text-5xl md:text-7xl font-bold font-headline tracking-tighter">Nagrade koje potvrđuju našu izvrsnost.</h1>
-          <p className="mt-4 max-w-3xl mx-auto text-lg md:text-xl text-muted-foreground">
+          <Award className="mx-auto h-12 w-12 md:h-16 md:w-16 text-primary mb-4" />
+          <h1 className="text-4xl md:text-7xl font-bold font-headline tracking-tighter">Nagrade koje potvrđuju našu izvrsnost.</h1>
+          <p className="mt-4 max-w-3xl mx-auto text-base md:text-xl text-muted-foreground">
             Priznanja koja smo dobili od lidera industrije nisu samo trofeji, već dokaz naše posvećenosti inovaciji i kvalitetu.
           </p>
         </motion.div>
@@ -127,12 +127,12 @@ export default function AwardsPage() {
               viewport={{ once: true, amount: 0.3 }}
               variants={cardVariants}
             >
-              <Card className="h-full bg-card/40 backdrop-blur-lg border-border/30 p-8 flex flex-col text-center items-center hover:border-primary/50 transition-colors duration-300">
+              <Card className="h-full bg-card/40 backdrop-blur-lg border-border/30 p-6 md:p-8 flex flex-col text-center items-center hover:border-primary/50 transition-colors duration-300">
                 <LogoComponent provider={award.provider} logoUrl={award.logo} />
-                <h2 className="text-2xl font-bold font-headline">{award.name}</h2>
-                <p className="text-primary font-semibold mt-1">{award.provider} - {award.year}</p>
+                <h2 className="text-xl md:text-2xl font-bold font-headline">{award.name}</h2>
+                <p className="text-primary font-semibold mt-1 text-sm md:text-base">{award.provider} - {award.year}</p>
                 <CardContent className="mt-4 p-0">
-                  <p className="text-muted-foreground leading-relaxed">{award.story}</p>
+                  <p className="text-muted-foreground leading-relaxed text-sm md:text-base">{award.story}</p>
                 </CardContent>
               </Card>
             </motion.div>

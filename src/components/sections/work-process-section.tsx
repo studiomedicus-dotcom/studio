@@ -61,7 +61,7 @@ export default function WorkProcessSection() {
             Verujemo u proces koji je transparentan, kolaborativan i pre svega, fokusiran na stvaranje izvanrednih rezultata.
           </p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8" style={{ perspective: '2000px' }}>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8" style={{ perspective: '2000px' }}>
           {processSteps.map((step, index) => (
             <motion.div
               key={index}
@@ -72,12 +72,12 @@ export default function WorkProcessSection() {
               viewport={{ once: true, amount: 0.5 }}
               variants={cardVariants}
             >
-              <Card className="h-full p-8 flex flex-col items-start text-left bg-card/30 backdrop-blur-sm border-border/50 hover:border-primary/50 transition-colors duration-300">
-                <div className="p-4 rounded-lg bg-primary/10 mb-6">
-                  <step.icon className="w-8 h-8 text-primary" />
+              <Card className="h-full p-6 md:p-8 flex flex-col items-start text-left bg-card/30 backdrop-blur-sm border-border/50 hover:border-primary/50 transition-colors duration-300">
+                <div className="p-3 md:p-4 rounded-lg bg-primary/10 mb-4 md:mb-6">
+                  <step.icon className="w-7 h-7 md:w-8 md:h-8 text-primary" />
                 </div>
-                <h3 className="text-xl font-bold mb-3">{step.title}</h3>
-                <p className="text-muted-foreground">{step.description}</p>
+                <h3 className="text-lg md:text-xl font-bold mb-3">{step.title}</h3>
+                <p className="text-muted-foreground text-sm md:text-base">{step.description}</p>
               </Card>
             </motion.div>
           ))}

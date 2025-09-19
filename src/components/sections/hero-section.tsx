@@ -76,7 +76,7 @@ const AuroraBackground = () => (
 
 export default function HeroSection() {
   return (
-    <section className="relative flex h-[calc(100vh-5rem)] min-h-[700px] items-center justify-center overflow-hidden">
+    <section className="relative flex h-[calc(100vh-4rem)] md:h-[calc(100vh-5rem)] min-h-[600px] md:min-h-[700px] items-center justify-center overflow-hidden">
       <AuroraBackground />
 
       <div className="container relative z-10 mx-auto px-4 text-center">
@@ -85,15 +85,15 @@ export default function HeroSection() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
-          <h1 className="font-headline text-5xl font-bold tracking-tighter sm:text-7xl md:text-8xl lg:text-9xl">
+          <h1 className="font-headline text-5xl font-bold tracking-tighter sm:text-6xl md:text-8xl lg:text-9xl">
             Dizajn koji inspiriše.
           </h1>
           <TypingEffect />
-          <div className="mt-8 flex justify-center gap-4">
-            <Button asChild size="lg" className="text-lg">
+          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Button asChild size="lg" className="text-base md:text-lg w-full sm:w-auto">
               <Link href="/#portfolio">Otkrijte naše radove</Link>
             </Button>
-            <Button asChild variant="outline" size="lg" className="text-lg">
+            <Button asChild variant="outline" size="lg" className="text-base md:text-lg w-full sm:w-auto">
               <Link href="/personalize">Započnite svoju priču</Link>
             </Button>
           </div>

@@ -45,9 +45,9 @@ export default function ChatWidget() {
 
   return (
     <>
-      <div className="fixed bottom-6 right-6 z-50">
-        <Button size="icon" className="rounded-full h-16 w-16 shadow-lg" onClick={() => setIsOpen(!isOpen)}>
-          {isOpen ? <X className="h-8 w-8" /> : <Bot className="h-8 w-8" />}
+      <div className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-50">
+        <Button size="icon" className="rounded-full h-14 w-14 md:h-16 md:w-16 shadow-lg" onClick={() => setIsOpen(!isOpen)}>
+          {isOpen ? <X className="h-7 w-7 md:h-8 md:w-8" /> : <Bot className="h-7 w-7 md:h-8 md:w-8" />}
         </Button>
       </div>
 
@@ -58,9 +58,9 @@ export default function ChatWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 50, scale: 0.9 }}
             transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-            className="fixed bottom-24 right-6 z-50"
+            className="fixed bottom-20 right-4 md:bottom-24 md:right-6 z-50 w-[calc(100vw-2rem)] max-w-[350px]"
           >
-            <Card className="w-[350px] h-[500px] flex flex-col shadow-2xl">
+            <Card className="h-[500px] flex flex-col shadow-2xl">
               <CardHeader className="flex-row items-center gap-3">
                 <Avatar>
                   <AvatarFallback><Bot/></AvatarFallback>
@@ -107,7 +107,7 @@ export default function ChatWidget() {
                     onKeyPress={(e) => e.key === 'Enter' && handleSend()}
                     disabled={isLoading}
                   />
-                  <Button type="submit" onClick={handleSend} disabled={isLoading}>
+                  <Button type="submit" onClick={handleSend} disabled={isLoading} size="icon">
                     <Send className="h-4 w-4" />
                   </Button>
                 </div>

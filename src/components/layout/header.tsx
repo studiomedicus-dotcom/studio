@@ -7,8 +7,8 @@ import { useState, useEffect } from 'react';
 
 const Logo = () => (
   <Link href="/" className="flex items-center gap-2" aria-label="Nazad na početnu">
-    <Hexagon className="h-8 w-8 text-primary" />
-    <span className="text-xl font-bold tracking-tight text-foreground">
+    <Hexagon className="h-7 w-7 md:h-8 md:w-8 text-primary" />
+    <span className="text-lg md:text-xl font-bold tracking-tight text-foreground">
       Medicus Studio
     </span>
   </Link>
@@ -37,9 +37,17 @@ export default function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (isMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'auto';
+    }
+  }, [isMenuOpen]);
+
   return (
-    <header className={`sticky top-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-background/80 backdrop-blur-lg border-b border-border' : 'bg-transparent'}`}>
-      <div className="container mx-auto flex h-20 items-center justify-between px-4 md:px-6">
+    <header className={`sticky top-0 z-50 transition-all duration-300 ${isScrolled || isMenuOpen ? 'bg-background/80 backdrop-blur-lg border-b border-border' : 'bg-transparent'}`}>
+      <div className="container mx-auto flex h-16 md:h-20 items-center justify-between px-4 md:px-6">
         <Logo />
         <div className="hidden md:flex items-center gap-8">
           <NavLinks className="flex items-center gap-6 text-sm font-medium" />
@@ -48,21 +56,22 @@ export default function Header() {
           </Button>
         </div>
         <div className="md:hidden">
-          <Button variant="ghost" size="icon" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+          <Button variant="ghost" size="icon" onClick={() => setIsMenuOpen(!isMenuOpen)} aria-label="Toggle menu">
             {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </Button>
         </div>
       </div>
-      {isMenuOpen && (
-        <div className="md:hidden bg-background/95 backdrop-blur-lg pb-6">
-          <NavLinks className="flex flex-col items-center gap-6 text-lg font-medium py-4" onItemClick={() => setIsMenuOpen(false)} />
-          <div className="flex justify-center">
-            <Button asChild>
+      
+      <div className={`fixed top-16 left-0 right-0 bottom-0 z-40 bg-background/95 backdrop-blur-lg transition-transform duration-300 ease-in-out md:hidden ${isMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}>
+        <div className="flex flex-col h-full items-center justify-center">
+          <NavLinks className="flex flex-col items-center gap-8 text-2xl font-medium" onItemClick={() => setIsMenuOpen(false)} />
+          <div className="mt-10">
+            <Button asChild size="lg">
               <Link href="/personalize" onClick={() => setIsMenuOpen(false)}>Započnimo</Link>
             </Button>
           </div>
         </div>
-      )}
+      </div>
     </header>
   );
 }

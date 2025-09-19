@@ -50,7 +50,7 @@ export default function CaseStudiesPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-20"
+          className="text-center mb-16 md:mb-20"
         >
           <h1 className="text-5xl md:text-7xl font-bold font-headline tracking-tighter">Od izazova do trijumfa.</h1>
           <p className="mt-4 max-w-3xl mx-auto text-lg md:text-xl text-muted-foreground">
@@ -58,7 +58,7 @@ export default function CaseStudiesPage() {
           </p>
         </motion.div>
 
-        <div className="space-y-24 max-w-4xl mx-auto">
+        <div className="space-y-16 md:space-y-24 max-w-4xl mx-auto">
           {studies.map((study, index) => (
             <motion.div
               key={study.client}
@@ -69,36 +69,36 @@ export default function CaseStudiesPage() {
               whileHover={{ y: -5 }}
             >
             <Card className="bg-card/40 backdrop-blur-lg border-border/30 overflow-hidden transition-all duration-300 hover:border-primary/50">
-                <CardContent className="p-8 md:p-12">
+                <CardContent className="p-6 md:p-12">
                     <div className="space-y-8">
                         <div>
                         <p className="text-primary font-semibold">{study.client}</p>
-                        <h2 className="text-3xl md:text-4xl font-bold font-headline mt-2">{study.title}</h2>
+                        <h2 className="text-3xl md:text-4xl font-bold font-headline mt-1 md:mt-2">{study.title}</h2>
                         </div>
                         <div className="space-y-6">
                         <div className="flex gap-4">
-                            <div className="p-3 bg-background/50 rounded-lg h-fit"><Target className="w-6 h-6 text-primary" /></div>
+                            <div className="p-3 bg-background/50 rounded-lg h-fit shrink-0"><Target className="w-5 h-5 md:w-6 md:h-6 text-primary" /></div>
                             <div>
                             <h3 className="font-semibold text-lg">Izazov</h3>
-                            <p className="text-muted-foreground mt-1">{study.challenge}</p>
+                            <p className="text-muted-foreground mt-1 text-sm md:text-base">{study.challenge}</p>
                             </div>
                         </div>
                         <div className="flex gap-4">
-                            <div className="p-3 bg-background/50 rounded-lg h-fit"><Zap className="w-6 h-6 text-primary" /></div>
+                            <div className="p-3 bg-background/50 rounded-lg h-fit shrink-0"><Zap className="w-5 h-5 md:w-6 md:h-6 text-primary" /></div>
                             <div>
                             <h3 className="font-semibold text-lg">Naše rešenje</h3>
-                            <p className="text-muted-foreground mt-1">{study.solution}</p>
+                            <p className="text-muted-foreground mt-1 text-sm md:text-base">{study.solution}</p>
                             </div>
                         </div>
                         <div className="flex gap-4">
-                            <div className="p-3 bg-background/50 rounded-lg h-fit"><BarChart className="w-6 h-6 text-primary" /></div>
+                            <div className="p-3 bg-background/50 rounded-lg h-fit shrink-0"><BarChart className="w-5 h-5 md:w-6 md:h-6 text-primary" /></div>
                             <div>
                             <h3 className="font-semibold text-lg">Rezultat</h3>
-                            <p className="text-muted-foreground mt-1">{study.result}</p>
+                            <p className="text-muted-foreground mt-1 text-sm md:text-base">{study.result}</p>
                             </div>
                         </div>
                         </div>
-                        <div className="mt-8">
+                        <div className="mt-6 md:mt-8">
                            <Button asChild>
                              <a href={study.link} target="_blank" rel="noopener noreferrer">
                                Posetite sajt <ExternalLink className="ml-2 w-4 h-4" />
@@ -116,10 +116,10 @@ export default function CaseStudiesPage() {
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true, amount: 0.5 }}
-          className="text-center mt-24"
+          className="text-center mt-16 md:mt-24"
         >
-          <h2 className="text-3xl font-bold">Imate ideju? Pretvorimo je u remek-delo.</h2>
-          <Button asChild size="lg" className="mt-6 text-lg">
+          <h2 className="text-2xl md:text-3xl font-bold">Imate ideju? Pretvorimo je u remek-delo.</h2>
+          <Button asChild size="lg" className="mt-6 text-base md:text-lg">
             <Link href="/personalize">Započnite svoju priču <ArrowRight className="ml-2 w-5 h-5" /></Link>
           </Button>
         </motion.div>

@@ -64,13 +64,13 @@ const itemVariants = {
 
 export default function TeamPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground py-24">
+    <div className="min-h-screen bg-background text-foreground py-16 md:py-24">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-20"
+          className="text-center mb-16 md:mb-20"
         >
           <h1 className="text-5xl md:text-7xl font-bold font-headline tracking-tighter">Umetnici. Inovatori. Sanjari.</h1>
           <p className="mt-4 max-w-3xl mx-auto text-lg md:text-xl text-muted-foreground">
@@ -104,8 +104,8 @@ export default function TeamPage() {
                       </div>
                     )}
                     <div className="p-6">
-                      <h2 className="text-2xl font-bold font-headline">{member.name}</h2>
-                      <p className="text-primary mt-1">{member.role}</p>
+                      <h2 className="text-xl md:text-2xl font-bold font-headline">{member.name}</h2>
+                      <p className="text-primary mt-1 text-sm md:text-base">{member.role}</p>
                       <p className="text-muted-foreground mt-4 text-sm leading-relaxed">{member.bio}</p>
                       <div className="flex justify-center gap-4 mt-6">
                         {member.socials.linkedin && (

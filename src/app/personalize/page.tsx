@@ -46,28 +46,28 @@ const WebsitePreview = ({ type, palette }) => {
             transition={{ type: 'spring', stiffness: 100, damping: 20 }}
         >
             {/* Header */}
-            <div className="flex justify-between items-center p-3 border-b border-white/10">
+            <div className="flex justify-between items-center p-2 md:p-3 border-b border-white/10">
                 <div className="flex items-center gap-2">
-                    {selectedType && <selectedType.icon className="w-4 h-4" />}
-                    <span className="font-bold text-sm">Moja {selectedType?.name} priča</span>
+                    {selectedType && <selectedType.icon className="w-3 h-3 md:w-4 md:h-4" />}
+                    <span className="font-bold text-xs md:text-sm">Moja {selectedType?.name} priča</span>
                 </div>
                 <div className="flex gap-1">
-                    <div className="w-10 h-2 rounded-full bg-white/20"></div>
-                    <div className="w-8 h-2 rounded-full bg-white/20"></div>
+                    <div className="w-8 md:w-10 h-1.5 md:h-2 rounded-full bg-white/20"></div>
+                    <div className="w-6 md:w-8 h-1.5 md:h-2 rounded-full bg-white/20"></div>
                 </div>
             </div>
             {/* Body */}
-            <div className="flex-grow p-4 flex gap-4">
+            <div className="flex-grow p-3 md:p-4 flex gap-3 md:gap-4">
                 <div className="w-1/3 space-y-2">
-                    <div className={cn("h-16 rounded", selectedPalette?.primary)}></div>
-                    <div className="h-4 rounded-full bg-white/20"></div>
-                    <div className="h-4 w-2/3 rounded-full bg-white/20"></div>
+                    <div className={cn("h-12 md:h-16 rounded", selectedPalette?.primary)}></div>
+                    <div className="h-3 md:h-4 rounded-full bg-white/20"></div>
+                    <div className="h-3 md:h-4 w-2/3 rounded-full bg-white/20"></div>
                 </div>
                 <div className="w-2/3 space-y-2">
-                    <div className="h-4 rounded-full bg-white/20"></div>
-                    <div className="h-4 w-5/6 rounded-full bg-white/20"></div>
-                    <div className="h-4 w-4/6 rounded-full bg-white/20"></div>
-                     <div className="h-4 w-5/6 rounded-full bg-white/20"></div>
+                    <div className="h-3 md:h-4 rounded-full bg-white/20"></div>
+                    <div className="h-3 md:h-4 w-5/6 rounded-full bg-white/20"></div>
+                    <div className="h-3 md:h-4 w-4/6 rounded-full bg-white/20"></div>
+                     <div className="h-3 md:h-4 w-5/6 rounded-full bg-white/20"></div>
                 </div>
             </div>
         </motion.div>
@@ -81,24 +81,24 @@ export default function PersonalizePage() {
   const [colorPalette, setColorPalette] = useState('space');
 
   return (
-    <div className="min-h-screen bg-black text-white py-24">
+    <div className="min-h-screen bg-black text-white py-16 md:py-24">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-16"
+          className="text-center mb-12 md:mb-16"
         >
-          <h1 className="text-5xl md:text-7xl font-bold font-headline tracking-tighter">Kreirajte svoje remek-delo.</h1>
-          <p className="mt-4 max-w-2xl mx-auto text-lg text-gray-400">
+          <h1 className="text-4xl md:text-7xl font-bold font-headline tracking-tighter">Kreirajte svoje remek-delo.</h1>
+          <p className="mt-4 max-w-2xl mx-auto text-base md:text-lg text-gray-400">
             Svaka velika priča počinje inspiracijom. Definišite osnovu Vašeg digitalnog identiteta i odaberite boje koje govore Vašim jezikom.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-16 items-start">
           {/* Controls */}
-          <div className="space-y-12">
+          <div className="space-y-10 md:space-y-12">
             <div>
-              <h2 className="text-2xl font-bold mb-4 flex items-center gap-3"><Sparkles className="text-primary"/> 1. Ispričajte svoju priču</h2>
+              <h2 className="text-xl md:text-2xl font-bold mb-4 flex items-center gap-3"><Sparkles className="text-primary w-5 h-5 md:w-6 md:h-6"/> 1. Ispričajte svoju priču</h2>
               <div className="grid grid-cols-2 gap-4">
                 {siteTypes.map((type) => (
                   <Card
@@ -111,8 +111,8 @@ export default function PersonalizePage() {
                   >
                     <CardContent className="p-4 flex items-center justify-between">
                       <div className="flex items-center gap-3">
-                        <type.icon className={cn("w-6 h-6", siteType === type.id ? 'text-primary' : 'text-gray-400')} />
-                        <span className="font-semibold">{type.name}</span>
+                        <type.icon className={cn("w-5 h-5 md:w-6 md:h-6", siteType === type.id ? 'text-primary' : 'text-gray-400')} />
+                        <span className="font-semibold text-sm md:text-base">{type.name}</span>
                       </div>
                       {siteType === type.id && <Check className="w-5 h-5 text-primary" />}
                     </CardContent>
@@ -122,7 +122,7 @@ export default function PersonalizePage() {
             </div>
 
             <div>
-              <h2 className="text-2xl font-bold mb-4 flex items-center gap-3"><Palette className="text-primary" /> 2. Obojite svoju viziju</h2>
+              <h2 className="text-xl md:text-2xl font-bold mb-4 flex items-center gap-3"><Palette className="text-primary w-5 h-5 md:w-6 md:h-6" /> 2. Obojite svoju viziju</h2>
               <div className="grid grid-cols-2 gap-4">
                 {colorPalettes.map((palette) => (
                   <Card
@@ -136,7 +136,7 @@ export default function PersonalizePage() {
                     <CardContent className="p-4 flex items-center justify-between">
                        <div className="flex items-center gap-3">
                         <div className="w-5 h-5 rounded-full border border-white/20" style={{ backgroundColor: palette.primary.replace('bg-','').replace('[','').replace(']','') }}></div>
-                        <span className="font-semibold">{palette.name}</span>
+                        <span className="font-semibold text-sm md:text-base">{palette.name}</span>
                        </div>
                        {colorPalette === palette.id && <Check className="w-5 h-5 text-primary" />}
                     </CardContent>
@@ -148,7 +148,7 @@ export default function PersonalizePage() {
             <div>
                 <Dialog>
                     <DialogTrigger asChild>
-                        <Button size="lg" className="w-full text-lg">Započnimo saradnju</Button>
+                        <Button size="lg" className="w-full text-base md:text-lg">Započnimo saradnju</Button>
                     </DialogTrigger>
                     <DialogContent className="sm:max-w-[425px]">
                         <DialogHeader>
