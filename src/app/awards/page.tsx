@@ -4,24 +4,6 @@ import { motion } from 'framer-motion';
 import { Card, CardContent } from '@/components/ui/card';
 import { Award } from 'lucide-react';
 
-const AdobeLogo = () => (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 429.3" className="h-full w-full object-contain">
-        <rect width="512" height="429.3" fill="#fff"/>
-        <path fill="#FA0F00" d="M318.5 429.3h193.5V0h-193.5zM193.5 0H0v429.3h193.5zM256 166.4L359.1 0h94.9L320.8 216.5 256 166.4z"></path>
-    </svg>
-);
-
-const GoogleCloudLogo = () => (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 259.9 184.8" className="h-full w-full object-contain">
-        <rect width="259.9" height="184.8" fill="#fff"/>
-        <path d="M129.2 121.7c-5.4-3.3-8-9.4-6.4-15.3 1-3.6 3.6-6.6 6.9-8.4l24.4-13.1c3-1.6 6.5-1.5 9.4.4 2.9 1.9 4.6 5.1 4.6 8.5v26.2c0 3.3-1.6 6.4-4.3 8.3l-22.3 15.6c-3.1 2.2-7.2 2.1-10.3-.3-3.1-2.4-4.8-6.1-4.6-9.9l0-11.7z" fill="#4285F4"></path>
-        <path d="M103.8 106.8l-23-12.3c-3-1.6-6.5-1.5-9.4.4-2.9 1.9-4.6 5.1-4.6 8.5v26.2c0 3.3 1.6 6.4 4.3 8.3l22.3 15.6c3.1 2.2 7.2 2.1 10.3-.3 3.1-2.4 4.8-6.1 4.6-9.9V131c-1.1-6.1-4.4-11.6-9-15.2l-.5-.4z" fill="#34A853"></path>
-        <path d="M108.9 33.1c-1.6-3-5.1-4.7-8.5-4.6-3.4 0-6.6 1.8-8.4 4.7L78.9 62.6c-1.6 3-1.5 6.5.4 9.4 1.9 2.9 5.1 4.6 8.5 4.6h26.2c3.3 0 6.4-1.6 8.3-4.3l15.6-22.3c2.2-3.1 2.1-7.2-.3-10.3-2.4-3.1-6.1-4.8-9.9-4.6l-11.7.1z" fill="#FBBC04"></path>
-        <path d="M153.6 83.5l23-12.3c3-1.6 4.7-5.1 4.6-8.5s-1.8-6.6-4.7-8.4l-29.4-16c-3-1.6-6.5-1.5-9.4.4-2.9 1.9-4.6 5.1-4.6 8.5v26.2c0 3.3 1.6 6.4 4.3 8.3l22.3 15.6c3.1 2.2 7.2 2.1 10.3-.3 2-1.5 3.3-3.7 4-6.1z" fill="#EA4335"></path>
-        <path d="M185.2 64.3c-2.3 2.1-5.3 3.3-8.4 3.3-3.6 0-7-1.5-9.4-4.2-2-2.3-3.1-5.2-3-8.2s1.4-5.8 3.7-7.9l19.5-17.5c2.4-2.1 5.6-3.4 8.8-3.4 3.6 0 7 1.5 9.4 4.2 2 2.3 3.1 5.2 3 8.2-.1 3-1.4 5.8-3.7 7.9l-19.5 17.5z" fill="#4285F4"></path>
-    </svg>
-);
-
 const awards = [
   {
     provider: 'Apple',
@@ -42,14 +24,14 @@ const awards = [
     name: 'Partner of the Year',
     year: '2023',
     story: 'Ova nagrada slavi našu ekspertizu u izgradnji skalabilnih, sigurnih i munjevito brzih rešenja na Google Cloud platformi. Pomerili smo granice mogućeg u cloud-native arhitekturi.',
-    logo: null
+    logo: 'https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg'
   },
   {
     provider: 'Adobe',
     name: 'Creativity Award',
     year: '2022',
     story: 'Adobe je prepoznao našu sposobnost da spojimo umetnost i tehnologiju. Nagrađeni smo za projekat koji je redefinisao vizuelno pripovedanje u digitalnom prostoru, stvarajući nezaboravno iskustvo.',
-    logo: null
+    logo: 'https://upload.wikimedia.org/wikipedia/commons/a/ad/Adobe_Corporate_logo.svg'
   }
 ];
 
@@ -69,22 +51,9 @@ const cardVariants = {
 };
 
 const LogoComponent = ({ provider, logoUrl }: { provider: string, logoUrl: string | null }) => {
-    const renderLogo = () => {
-        if (provider === 'Adobe') {
-            return <AdobeLogo />;
-        }
-        if (provider === 'Google Cloud') {
-            return <GoogleCloudLogo />;
-        }
-        if (logoUrl) {
-            return <img src={logoUrl} alt={`${provider} Logo`} className="h-full w-full object-contain" />;
-        }
-        return null;
-    };
-
     return (
-        <div className="flex items-center justify-center h-16 w-16 mb-6 bg-white/90 rounded-2xl p-2 shadow-lg">
-            {renderLogo()}
+        <div className="flex items-center justify-center h-16 w-16 mb-6 bg-white/90 rounded-2xl p-3 shadow-lg">
+            {logoUrl && <img src={logoUrl} alt={`${provider} Logo`} className="h-full w-full object-contain" />}
         </div>
     );
 };
