@@ -26,7 +26,7 @@ export async function sendEmail(prevState: any, formData: FormData) {
 
   // In a real app, you'd use a service like Nodemailer or Resend
   console.log('--- Nova poruka sa kontakt forme ---');
-  console.log(`Za: djordje.stojic007@gmail.com`);
+  console.log(`Za: medicusstudio@gmail.com`);
   console.log(`Ime: ${validatedFields.data.name}`);
   console.log(`Email: ${validatedFields.data.email}`);
   console.log(`Telefon: ${validatedFields.data.phone}`);
@@ -69,7 +69,7 @@ export async function processOrder(prevState: any, formData: FormData) {
   console.log(`Paket: ${validatedFields.data.package}`);
   console.log(`Kupac: ${validatedFields.data.name} <${validatedFields.data.email}>`);
   console.log('Plaćanje uspešno (simulirano).');
-  console.log('Email poslat na djordje.stojic007@gmail.com (simulirano).');
+  console.log('Email poslat na medicusstudio@gmail.com (simulirano).');
   console.log(`Potvrdni email poslat na ${validatedFields.data.email} (simulirano).`);
   console.log('-------------------------');
 

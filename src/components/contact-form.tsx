@@ -54,7 +54,7 @@ export function ContactForm() {
       </div>
       <div className="space-y-2">
           <Label htmlFor="phone">Telefon</Label>
-          <Input id="phone" name="phone" type="tel" defaultValue="+381601628369" required />
+          <Input id="phone" name="phone" type="tel" defaultValue="+381" required />
       </div>
       <div className="space-y-2">
         <Label htmlFor="message">Poruka</Label>

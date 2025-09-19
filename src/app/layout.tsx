@@ -4,6 +4,7 @@ import { Toaster } from '@/components/ui/toaster';
 import Header from '@/components/layout/header';
 import Footer from '@/components/layout/footer';
 import ChatWidget from '@/components/chat-widget';
+import Preloader from '@/components/preloader';
 
 export const metadata: Metadata = {
   title: 'Medicus Studio - Vrhunski web dizajn',
@@ -23,6 +24,7 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased">
+        <Preloader />
         <Header />
         <main>{children}</main>
         <Footer />
