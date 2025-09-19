@@ -24,14 +24,14 @@ const awards = [
     name: 'Partner of the Year',
     year: '2023',
     story: 'Ova nagrada slavi našu ekspertizu u izgradnji skalabilnih, sigurnih i munjevito brzih rešenja na Google Cloud platformi. Pomerili smo granice mogućeg u cloud-native arhitekturi.',
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg'
+    logo: 'https://upload.wikimedia.org/wikipedia/commons/2/22/Google_Cloud_logo.svg'
   },
   {
     provider: 'Adobe',
     name: 'Creativity Award',
     year: '2022',
     story: 'Adobe je prepoznao našu sposobnost da spojimo umetnost i tehnologiju. Nagrađeni smo za projekat koji je redefinisao vizuelno pripovedanje u digitalnom prostoru, stvarajući nezaboravno iskustvo.',
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/e/e0/Adobe_Corporate_logo.svg'
+    logo: 'https://upload.wikimedia.org/wikipedia/commons/a/ad/Adobe_Corporate_logo.svg'
   }
 ];
 
