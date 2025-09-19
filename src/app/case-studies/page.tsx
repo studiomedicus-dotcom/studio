@@ -56,7 +56,7 @@ export default function CaseStudiesPage() {
           </p>
         </motion.div>
 
-        <div className="space-y-24">
+        <div className="space-y-24 max-w-4xl mx-auto">
           {studies.map((study, index) => (
             <motion.div
               key={study.client}
@@ -66,9 +66,8 @@ export default function CaseStudiesPage() {
               transition={{ duration: 0.6, delay: index * 0.2 }}
             >
             <Card className="bg-card/40 backdrop-blur-lg border-border/30 overflow-hidden transition-all duration-300 hover:border-primary/50">
-                <CardContent className="p-0">
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 items-center">
-                    <div className={`space-y-8 p-8 md:p-12 ${index % 2 === 1 ? 'lg:order-last' : ''}`}>
+                <CardContent className="p-8 md:p-12">
+                    <div className="space-y-8">
                         <div>
                         <p className="text-primary font-semibold">{study.client}</p>
                         <h2 className="text-3xl md:text-4xl font-bold font-headline mt-2">{study.title}</h2>
@@ -96,31 +95,6 @@ export default function CaseStudiesPage() {
                             </div>
                         </div>
                         </div>
-                    </div>
-                    <motion.div
-                        className="relative aspect-square lg:aspect-auto lg:h-full min-h-[400px] bg-background/30 p-8 flex items-center justify-center"
-                        initial={{ scale: 0.9, opacity: 0 }}
-                        whileInView={{ scale: 1, opacity: 1 }}
-                        transition={{ duration: 0.5, delay: 0.4 }}
-                        viewport={{ once: true, amount: 0.5 }}
-                    >
-                        <Card className="w-full max-w-md h-full bg-card/70 shadow-2xl overflow-hidden flex flex-col border-border/50 p-6 space-y-4">
-                            <div>
-                                <h4 className="font-bold text-primary flex items-center gap-2"><Target className="w-5 h-5" /> Izazov</h4>
-                                <p className="text-muted-foreground mt-2 text-sm">{study.challenge}</p>
-                            </div>
-                            <div className="border-t border-border/50 my-4"></div>
-                            <div>
-                                <h4 className="font-bold text-primary flex items-center gap-2"><Zap className="w-5 h-5" /> Rešenje</h4>
-                                <p className="text-muted-foreground mt-2 text-sm">{study.solution}</p>
-                            </div>
-                            <div className="border-t border-border/50 my-4"></div>
-                            <div>
-                                <h4 className="font-bold text-primary flex items-center gap-2"><BarChart className="w-5 h-5" /> Rezultat</h4>
-                                <p className="text-muted-foreground mt-2 text-sm">{study.result}</p>
-                            </div>
-                        </Card>
-                    </motion.div>
                     </div>
                 </CardContent>
             </Card>
