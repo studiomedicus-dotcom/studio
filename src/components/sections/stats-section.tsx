@@ -51,7 +51,12 @@ export default function StatsSection() {
               variants={statVariants}
               className="p-6"
             >
-              <stat.icon className="h-12 w-12 text-primary mx-auto mb-4" />
+              <motion.div
+                initial={{ scale: 0.5, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1, transition: { delay: index * 0.2 + 0.5, type: 'spring' } }}
+              >
+                <stat.icon className="h-12 w-12 text-primary mx-auto mb-4" />
+              </motion.div>
               <div className="text-5xl font-bold font-headline text-foreground">{stat.value}</div>
               <p className="text-muted-foreground mt-2 text-lg">{stat.label}</p>
             </motion.div>
