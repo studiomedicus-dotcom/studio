@@ -13,7 +13,7 @@ const contactSchema = z.object({
   phone: z.string().min(9, { message: 'Molimo unesite validan broj telefona.' }),
   message: z.string().min(10, { message: 'Poruka mora imati najmanje 10 karaktera.' }),
   fromContact: z.string(),
-  packageName: z.string().optional()
+  packageName: z.string().optional().nullable()
 });
 
 export async function sendEmail(prevState: any, formData: FormData) {
@@ -40,7 +40,7 @@ export async function sendEmail(prevState: any, formData: FormData) {
       to: 'medicusstudio@gmail.com',
       subject: `Nova poruka od ${name}` + (packageName ? ` - Paket ${packageName}` : ''),
       reply_to: email,
-      react: ContactTemplate({ name, email, phone, message, packageName }),
+      react: ContactTemplate({ name, email, phone, message, packageName: packageName || undefined }),
     });
 
   } catch(error) {
