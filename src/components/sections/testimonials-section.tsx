@@ -11,7 +11,7 @@ const testimonials = [
     id: 1,
     name: 'Jana Savić',
     company: 'Vlasnica, Lumina foto studio',
-    quote: "Medicus Studio je transformisao našu online prisutnost. Njihov dizajn je čist, elegantan i savršeno dočarava suštinu našeg brenda. Tim je bio san za saradnju.",
+    quote: "Pretvorili su našu viziju u digitalnu stvarnost koja oduzima dah. Rad sa Medicus Studijom nije bio posao, već čisto zadovoljstvo.",
     stars: 5,
     imageId: 'client-jane-doe',
   },
@@ -19,7 +19,7 @@ const testimonials = [
     id: 2,
     name: 'Petar Petrović',
     company: 'Osnivač, Urban Oasis Shop',
-    quote: 'Naša prodaja je značajno porasla od lansiranja novog sajta. Korisničko iskustvo je besprekorno, a performanse su vrhunske. Topla preporuka!',
+    quote: 'Rezultati govore sami za sebe. Naša prodaja je eksplodirala, a korisnici obožavaju novi sajt. Intuitivno, brzo i prelepo.',
     stars: 5,
     imageId: 'client-john-smith',
   },
@@ -27,7 +27,7 @@ const testimonials = [
     id: 3,
     name: 'Ana Kovačević',
     company: 'CEO, HealthForward',
-    quote: 'Nivo detalja i kreativnosti je zapanjujući. Razumeli su naše složene zahteve i isporučili proizvod koji je premašio sva očekivanja. Pravi profesionalci.',
+    quote: 'Njihova posvećenost detaljima je neverovatna. Nadmašili su sva naša očekivanja i isporučili proizvod koji postavlja nove standarde u industriji.',
     stars: 5,
     imageId: 'client-samantha-ray',
   },
@@ -43,12 +43,12 @@ const StarRating = ({ rating }: { rating: number }) => (
 
 export default function TestimonialsSection() {
   return (
-    <section className="py-20 md:py-32 bg-card">
+    <section className="py-20 md:py-32 bg-card/70">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold font-headline tracking-tighter">Poverenje inovatora</h2>
+          <h2 className="text-4xl md:text-5xl font-bold font-headline tracking-tighter">Reči koje nas inspirišu.</h2>
           <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
-            Priče o uspehu naših klijenata su naše najveće dostignuće.
+            Uspeh naših klijenata je naša najveća nagrada. Ponosni smo na poverenje koje nam ukazuju.
           </p>
         </div>
 
@@ -59,7 +59,7 @@ export default function TestimonialsSection() {
               return (
                 <CarouselItem key={testimonial.id}>
                   <div className="p-1">
-                    <Card className="bg-background border-border">
+                    <Card className="bg-background/80 border-border/50">
                       <CardContent className="p-8 md:p-12 flex flex-col items-center text-center">
                         {image && (
                            <Image

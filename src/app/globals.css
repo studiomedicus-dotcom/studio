@@ -6,7 +6,7 @@
   :root {
     --background: 216 14% 8%; /* #121417 */
     --foreground: 210 40% 98%; /* #F0F6FC */
-    --card: 210 14% 16%; /* #24292E */
+    --card: 210 14% 12%; /* hsla(210, 14%, 12%, 0.5) */
     --card-foreground: 210 40% 98%;
     --popover: 216 14% 8%;
     --popover-foreground: 210 40% 98%;
@@ -34,7 +34,7 @@
   .dark {
     --background: 216 14% 8%;
     --foreground: 210 40% 98%;
-    --card: 210 14% 16%;
+    --card: 210 14% 12%;
     --card-foreground: 210 40% 98%;
     --popover: 216 14% 8%;
     --popover-foreground: 210 40% 98%;

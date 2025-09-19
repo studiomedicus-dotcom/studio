@@ -7,47 +7,47 @@ const packages = [
   {
     name: 'Startup',
     price: '700€',
-    description: 'Za nove biznise i lične projekte.',
-    features: ['Web sajt od 5 stranica', 'Responzivni dizajn', 'Osnovni SEO', '1 mesec podrške'],
+    description: 'lansiranje Vaše vizije sa stilom.',
+    features: ['Web sajt do 5 stranica', 'Dizajniran za mobilne uređaje', 'Optimizovan za pretraživače', 'Mesec dana podrške'],
     isHighlighted: false,
-    cta: 'Započni',
+    cta: 'Krenimo',
     link: '/checkout/startup',
   },
   {
     name: 'Profesional',
     price: '1500€',
-    description: 'Savršeno za rastuće biznise i e-trgovinu.',
-    features: ['Web sajt od 10 stranica', 'Prilagođeni dizajn', 'Napredni SEO', 'E-trgovina', '3 meseca podrške'],
+    description: 'Transformacija Vašeg biznisa u lidera.',
+    features: ['Web sajt do 10 stranica', 'Unikatan vizuelni identitet', 'Napredna SEO strategija', 'Integracija e-trgovine', '3 meseca prioritetne podrške'],
     isHighlighted: true,
-    cta: 'Izaberi Profesional',
+    cta: 'Izaberite Profesional',
     link: '/checkout/professional',
   },
   {
     name: 'Enterprise',
     price: '3500€',
-    description: 'Za velike aplikacije i prilagođena rešenja.',
-    features: ['Neograničen broj stranica', 'Posvećen tim', 'Kompletan brending', 'Stalna podrška i SEO'],
+    description: 'Rešenje bez kompromisa, za one koji teže vrhu.',
+    features: ['Neograničene mogućnosti', 'Posvećeni tim eksperata', 'Kompletan razvoj brenda', 'Stalno partnerstvo i podrška'],
     isHighlighted: false,
-    cta: 'Kontaktirajte nas',
+    cta: 'Zakažite konsultacije',
     link: '/checkout/enterprise',
   },
 ];
 
 export default function PricingSection() {
   return (
-    <section id="pricing" className="py-20 md:py-32 bg-card">
+    <section id="pricing" className="py-20 md:py-32 bg-background">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold font-headline tracking-tighter">Transparentne cene, neuporediva vrednost</h2>
+          <h2 className="text-4xl md:text-5xl font-bold font-headline tracking-tighter">Investicija u Vaš uspeh.</h2>
           <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
-            Izaberite plan koji se prilagođava vašim ambicijama. Cene nisu fiksne i mogu se pregovarati.
+            Izaberite paket koji raste sa Vama. Svaki plan je početna tačka za nešto izvanredno.
           </p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
           {packages.map((pkg) => (
             <Card
               key={pkg.name}
-              className={`flex flex-col ${pkg.isHighlighted ? 'border-primary ring-2 ring-primary bg-background' : 'bg-background'}`}
+              className={`flex flex-col transition-all duration-300 hover:shadow-primary/10 hover:shadow-2xl hover:-translate-y-2 ${pkg.isHighlighted ? 'border-primary ring-2 ring-primary bg-card/80' : 'bg-card/50'}`}
             >
               <CardHeader className="text-center">
                 <CardTitle className="text-2xl font-bold">{pkg.name}</CardTitle>
@@ -72,7 +72,7 @@ export default function PricingSection() {
             </Card>
           ))}
         </div>
-        <p className="text-center text-muted-foreground mt-8">Trebate više? Nudimo dodatke kao što su napredni SEO, brendiranje i digitalni marketing.</p>
+        <p className="text-center text-muted-foreground mt-8">Imate specifične zahteve? Kreirajmo zajedno prilagođeno rešenje.</p>
       </div>
     </section>
   );

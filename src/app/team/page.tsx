@@ -10,8 +10,8 @@ import Link from 'next/link';
 const teamMembers = [
   {
     name: 'Djordje Stojic',
-    role: 'Glavni programer i osnivač',
-    bio: 'Sa preko 8 godina iskustva u digitalnom svetu, Đorđe je vizionar iza Medicus Studija. Njegova strast prema čistom kodu i estetici nalik Apple-u pokreće misiju studija.',
+    role: 'Osnivač i Glavni arhitekta',
+    bio: 'Đorđe je vizionar koji spaja kod i umetnost. Njegova opsesija čistom estetikom i savršenim korisničkim iskustvom je srce Medicus Studija.',
     imageId: 'team-djordje',
     socials: {
       linkedin: '#',
@@ -20,8 +20,8 @@ const teamMembers = [
   },
   {
     name: 'Ana Petrović',
-    role: 'Glavni UI/UX dizajner',
-    bio: 'Ana unosi život u naše projekte svojim intuitivnim i prelepim dizajnima. Ona veruje da sjajan dizajn nije samo kako izgleda, već kako se oseća interakcija sa njim.',
+    role: 'Glavni dizajner iskustva',
+    bio: 'Ana ne dizajnira samo sajtove, ona oblikuje osećanja. Njena sposobnost da pretvori kompleksnost u jednostavnost je ono što naše proizvode čini posebnim.',
     imageId: 'team-ana',
     socials: {
       dribbble: '#',
@@ -30,8 +30,8 @@ const teamMembers = [
   },
   {
     name: 'Marko Janković',
-    role: 'Senior Frontend programer',
-    bio: 'Majstor React-a i modernih web tehnologija, Marko pretvara složene dizajne u piksel-perfektna, performantna web iskustva. On uživa u kreiranju fluidnih animacija i mikro-interakcija.',
+    role: 'Maestro interakcija',
+    bio: 'Marko je čarobnjak koji oživljava dizajn. On stvara fluidne animacije i mikro-interakcije koje pretvaraju korišćenje sajta u pravo zadovoljstvo.',
     imageId: 'team-marko',
     socials: {
       github: '#',
@@ -72,9 +72,9 @@ export default function TeamPage() {
           transition={{ duration: 0.5 }}
           className="text-center mb-20"
         >
-          <h1 className="text-5xl md:text-7xl font-bold font-headline tracking-tighter">Umjetnici iza magije</h1>
+          <h1 className="text-5xl md:text-7xl font-bold font-headline tracking-tighter">Umetnici. Inovatori. Sanjari.</h1>
           <p className="mt-4 max-w-3xl mx-auto text-lg md:text-xl text-muted-foreground">
-            Mi smo kolektiv dizajnera, programera i stratega strastvenih u izgradnji digitalnih iskustava koja ostavljaju utisak.
+            Mi smo tim strastvenih profesionalaca posvećenih pomeranju granica digitalnog sveta. Upoznajte ljude koji će oživeti vašu viziju.
           </p>
         </motion.div>
 
@@ -89,7 +89,7 @@ export default function TeamPage() {
             const image = PlaceHolderImages.find((img) => img.id === member.imageId);
             return (
               <motion.div key={member.name} variants={itemVariants}>
-                <Card className="bg-card border-border h-full text-center overflow-hidden group transition-all duration-300 hover:shadow-primary/10 hover:shadow-2xl hover:-translate-y-2">
+                <Card className="h-full text-center overflow-hidden group transition-all duration-300 hover:shadow-primary/10 hover:shadow-2xl hover:-translate-y-2">
                   <CardContent className="p-0">
                     {image && (
                       <div className="relative aspect-square">

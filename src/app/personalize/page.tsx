@@ -17,17 +17,17 @@ import {
 import { ContactForm } from '@/components/contact-form';
 
 const siteTypes = [
-  { id: 'medical', name: 'Medicinski', icon: HeartPulse },
-  { id: 'ecommerce', name: 'E-commerce', icon: ShoppingCart },
-  { id: 'corporate', name: 'Korporativni', icon: Building },
-  { id: 'portfolio', name: 'Portfolio', icon: Sparkles },
+  { id: 'medical', name: 'Zdravstvo', icon: HeartPulse },
+  { id: 'ecommerce', name: 'E-trgovina', icon: ShoppingCart },
+  { id: 'corporate', name: 'Kompanija', icon: Building },
+  { id: 'portfolio', name: 'Lični', icon: Sparkles },
 ];
 
 const colorPalettes = [
-  { id: 'space', name: 'Svemirsko plava', bg: 'bg-[#121417]', primary: 'bg-[#A699D1]', text: 'text-white' },
-  { id: 'forest', name: 'Šumsko zelena', bg: 'bg-[#1a2e28]', primary: 'bg-[#56f2a3]', text: 'text-white' },
-  { id: 'sand', name: 'Pustinjski pesak', bg: 'bg-[#fdf6e3]', primary: 'bg-[#dc3545]', text: 'text-black' },
-  { id: 'mono', name: 'Monohromatski', bg: 'bg-white', primary: 'bg-black', text: 'text-black' },
+  { id: 'space', name: 'Ponoćna Ljubičasta', bg: 'bg-[#121417]', primary: 'bg-[#A699D1]', text: 'text-white' },
+  { id: 'forest', name: 'Smaragdno Zelena', bg: 'bg-[#1a2e28]', primary: 'bg-[#56f2a3]', text: 'text-white' },
+  { id: 'sand', name: 'Pustinjsko Crvena', bg: 'bg-[#fdf6e3]', primary: 'bg-[#dc3545]', text: 'text-black' },
+  { id: 'mono', name: 'Čisti Monohrom', bg: 'bg-white', primary: 'bg-black', text: 'text-black' },
 ];
 
 const WebsitePreview = ({ type, palette }) => {
@@ -49,7 +49,7 @@ const WebsitePreview = ({ type, palette }) => {
             <div className="flex justify-between items-center p-3 border-b border-white/10">
                 <div className="flex items-center gap-2">
                     {selectedType && <selectedType.icon className="w-4 h-4" />}
-                    <span className="font-bold text-sm">Moj {selectedType?.name} sajt</span>
+                    <span className="font-bold text-sm">Moja {selectedType?.name} priča</span>
                 </div>
                 <div className="flex gap-1">
                     <div className="w-10 h-2 rounded-full bg-white/20"></div>
@@ -88,24 +88,24 @@ export default function PersonalizePage() {
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-16"
         >
-          <h1 className="text-5xl md:text-7xl font-bold font-headline tracking-tighter">Personalizujte svoju viziju</h1>
+          <h1 className="text-5xl md:text-7xl font-bold font-headline tracking-tighter">Kreirajte svoje remek-delo.</h1>
           <p className="mt-4 max-w-2xl mx-auto text-lg text-gray-400">
-            Izgradite temelj vašeg novog web sajta. Izaberite početnu tačku i paletu boja koja odgovara vašem brendu.
+            Svaka velika priča počinje inspiracijom. Definišite osnovu Vašeg digitalnog identiteta i odaberite boje koje govore Vašim jezikom.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
           {/* Controls */}
           <div className="space-y-12">
             <div>
-              <h2 className="text-2xl font-bold mb-4 flex items-center gap-3"><Sparkles className="text-primary"/> 1. Izaberite svrhu vašeg web sajta</h2>
+              <h2 className="text-2xl font-bold mb-4 flex items-center gap-3"><Sparkles className="text-primary"/> 1. Ispričajte svoju priču</h2>
               <div className="grid grid-cols-2 gap-4">
                 {siteTypes.map((type) => (
                   <Card
                     key={type.id}
                     onClick={() => setSiteType(type.id)}
                     className={cn(
-                      'cursor-pointer bg-gray-900/50 border-gray-800 hover:border-primary transition-all',
+                      'cursor-pointer bg-gray-900/50 border-gray-800 hover:border-primary transition-all backdrop-blur-sm',
                       siteType === type.id && 'border-primary ring-2 ring-primary'
                     )}
                   >
@@ -122,20 +122,20 @@ export default function PersonalizePage() {
             </div>
 
             <div>
-              <h2 className="text-2xl font-bold mb-4 flex items-center gap-3"><Palette className="text-primary" /> 2. Izaberite paletu boja</h2>
+              <h2 className="text-2xl font-bold mb-4 flex items-center gap-3"><Palette className="text-primary" /> 2. Obojite svoju viziju</h2>
               <div className="grid grid-cols-2 gap-4">
                 {colorPalettes.map((palette) => (
                   <Card
                     key={palette.id}
                     onClick={() => setColorPalette(palette.id)}
                     className={cn(
-                      'cursor-pointer bg-gray-900/50 border-gray-800 hover:border-primary transition-all',
+                      'cursor-pointer bg-gray-900/50 border-gray-800 hover:border-primary transition-all backdrop-blur-sm',
                       colorPalette === palette.id && 'border-primary ring-2 ring-primary'
                     )}
                   >
                     <CardContent className="p-4 flex items-center justify-between">
                        <div className="flex items-center gap-3">
-                        <div className="w-5 h-5 rounded-full" style={{ backgroundColor: palette.primary.replace('bg-','').replace('[','').replace(']','') }}></div>
+                        <div className="w-5 h-5 rounded-full border border-white/20" style={{ backgroundColor: palette.primary.replace('bg-','').replace('[','').replace(']','') }}></div>
                         <span className="font-semibold">{palette.name}</span>
                        </div>
                        {colorPalette === palette.id && <Check className="w-5 h-5 text-primary" />}
@@ -148,13 +148,13 @@ export default function PersonalizePage() {
             <div>
                 <Dialog>
                     <DialogTrigger asChild>
-                        <Button size="lg" className="w-full text-lg">Zadovoljni izborom? Kontaktirajte nas!</Button>
+                        <Button size="lg" className="w-full text-lg">Započnimo saradnju</Button>
                     </DialogTrigger>
                     <DialogContent className="sm:max-w-[425px]">
                         <DialogHeader>
-                        <DialogTitle>Hajde da gradimo zajedno</DialogTitle>
+                        <DialogTitle>Hajde da gradimo zajedno.</DialogTitle>
                         <DialogDescription>
-                            Popunite formu ispod i naš tim će vas kontaktirati da razgovaramo o vašem projektu.
+                            Vaša vizija zaslužuje najbolje. Popunite formu i naš tim će Vas kontaktirati.
                         </DialogDescription>
                         </DialogHeader>
                         <div className="py-4">

@@ -4,22 +4,23 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Zap, Target, BarChart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import { Card } from '@/components/ui/card';
 
 const studies = [
   {
     client: 'Medicare Clinic',
-    title: 'Re-imaginacija digitalnog pristupa zdravlju',
-    challenge: 'Zastareli korisnički interfejs ometao je angažovanje pacijenata i zakazivanje termina, što je dovelo do odustajanja korisnika.',
-    solution: 'Izvršili smo potpunu UX/UI reviziju, implementirajući dizajn usmeren na pacijenta sa pojednostavljenim protokom za zakazivanje koristeći Next.js za performanse i headless CMS za fleksibilnost sadržaja.',
-    result: '40% povećanje online zakazivanja i 60% smanjenje prijavljenih problema sa navigacijom od strane korisnika.',
+    title: 'Revolucija u digitalnom zdravstvu',
+    challenge: 'Zastareli interfejs je stvarao frustraciju umesto poverenja. Angažovanje pacijenata bilo je na istorijskom minimumu.',
+    solution: 'Krenuli smo od nule. Implementirali smo intuitivni, pacijent-centričan dizajn sa munjevito brzim Next.js-om, stvarajući iskustvo koje uliva poverenje.',
+    result: '40% više zakazanih termina online. 60% manje pritužbi korisnika. Beskrajno više zadovoljnih osmeha.',
     tags: ['Zdravstvo', 'UX/UI Redizajn', 'Next.js'],
   },
   {
     client: 'Bushwick Tea',
-    title: 'Kreiranje premium e-commerce iskustva',
-    challenge: 'Brendu je bila potrebna online prodavnica koja odražava njihov premium, zanatski kvalitet, ali njihova postojeća platforma bila je generička i spora.',
-    solution: 'Razvijena je prilagođena Shopify tema sa fokusom na impresivne vizuale i pripovedanje. Koristili smo fluidne animacije i pristup "mobile-first" kako bismo stvorili osećaj luksuzne kupovine.',
-    result: '55% povećanje stope konverzije i 30% veća prosečna vrednost porudžbine.',
+    title: 'Umetnost e-trgovine',
+    challenge: 'Njihov premium čaj zasluživao je više od generičke online prodavnice. Trebalo im je iskustvo koje odražava kvalitet svakog lista.',
+    solution: 'Dizajnirali smo prilagođeno Shopify iskustvo koje priča priču. Fluidne animacije i impresivni vizuali pretvorili su kupovinu u ritual.',
+    result: '55% veća stopa konverzije. 30% veća vrednost porudžbine. Brend koji se voli.',
     tags: ['E-commerce', 'Shopify', 'Brendiranje'],
   },
 ];
@@ -34,9 +35,9 @@ export default function CaseStudiesPage() {
           transition={{ duration: 0.5 }}
           className="text-center mb-20"
         >
-          <h1 className="text-5xl md:text-7xl font-bold font-headline tracking-tighter">Od vizije do pobede</h1>
+          <h1 className="text-5xl md:text-7xl font-bold font-headline tracking-tighter">Od izazova do trijumfa.</h1>
           <p className="mt-4 max-w-3xl mx-auto text-lg md:text-xl text-muted-foreground">
-            Istražite kako se udružujemo sa klijentima da bismo prevazišli izazove i isporučili opipljive rezultate.
+            Ovo nisu samo priče o uspehu. Ovo su dokazi da dobar dizajn menja sve.
           </p>
         </motion.div>
 
@@ -57,21 +58,21 @@ export default function CaseStudiesPage() {
                 </div>
                 <div className="space-y-6">
                   <div className="flex gap-4">
-                    <div className="p-3 bg-card rounded-lg h-fit"><Target className="w-6 h-6 text-primary" /></div>
+                    <div className="p-3 bg-card/80 rounded-lg h-fit"><Target className="w-6 h-6 text-primary" /></div>
                     <div>
                       <h3 className="font-semibold text-lg">Izazov</h3>
                       <p className="text-muted-foreground mt-1">{study.challenge}</p>
                     </div>
                   </div>
                   <div className="flex gap-4">
-                     <div className="p-3 bg-card rounded-lg h-fit"><Zap className="w-6 h-6 text-primary" /></div>
+                     <div className="p-3 bg-card/80 rounded-lg h-fit"><Zap className="w-6 h-6 text-primary" /></div>
                     <div>
                       <h3 className="font-semibold text-lg">Naše rešenje</h3>
                       <p className="text-muted-foreground mt-1">{study.solution}</p>
                     </div>
                   </div>
                    <div className="flex gap-4">
-                    <div className="p-3 bg-card rounded-lg h-fit"><BarChart className="w-6 h-6 text-primary" /></div>
+                    <div className="p-3 bg-card/80 rounded-lg h-fit"><BarChart className="w-6 h-6 text-primary" /></div>
                     <div>
                       <h3 className="font-semibold text-lg">Rezultat</h3>
                       <p className="text-muted-foreground mt-1">{study.result}</p>
@@ -80,15 +81,16 @@ export default function CaseStudiesPage() {
                 </div>
               </div>
               <motion.div
-                className="relative aspect-video bg-card/50 rounded-2xl p-6 border border-border"
+                className="relative aspect-video rounded-2xl p-6"
                 style={{ perspective: '1000px' }}
               >
-                  <motion.div
-                      className="w-full h-full bg-background rounded-lg shadow-2xl overflow-hidden flex flex-col"
+                  <Card
+                      className="w-full h-full bg-background/50 shadow-2xl overflow-hidden flex flex-col"
                       initial={{ rotateY: -15, rotateX: 10, scale: 0.9, opacity: 0 }}
                       whileInView={{ rotateY: 0, rotateX: 0, scale: 1, opacity: 1 }}
                       transition={{ type: 'spring', stiffness: 100, damping: 20 }}
                       viewport={{ once: true, amount: 0.5 }}
+                      as={motion.div}
                   >
                       {/* Header */}
                       <div className="flex justify-between items-center p-3 border-b border-border/50 bg-card/30">
@@ -114,7 +116,7 @@ export default function CaseStudiesPage() {
                               <div className="h-3 w-5/6 rounded-full bg-muted"></div>
                           </div>
                       </div>
-                  </motion.div>
+                  </Card>
               </motion.div>
             </motion.div>
           ))}
@@ -126,9 +128,9 @@ export default function CaseStudiesPage() {
           viewport={{ once: true, amount: 0.5 }}
           className="text-center mt-24"
         >
-          <h2 className="text-3xl font-bold">Spremni da napišete svoju priču o uspehu?</h2>
+          <h2 className="text-3xl font-bold">Imate ideju? Pretvorimo je u remek-delo.</h2>
           <Button asChild size="lg" className="mt-6 text-lg">
-            <Link href="/personalize">Počnimo <ArrowRight className="ml-2 w-5 h-5" /></Link>
+            <Link href="/personalize">Započnite svoju priču <ArrowRight className="ml-2 w-5 h-5" /></Link>
           </Button>
         </motion.div>
       </div>
