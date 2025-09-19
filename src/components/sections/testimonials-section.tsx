@@ -3,6 +3,9 @@
 import { Card, CardContent } from '@/components/ui/card';
 import { Star } from 'lucide-react';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
+import Image from 'next/image';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 
 const testimonials = [
   {
@@ -11,6 +14,7 @@ const testimonials = [
     company: 'Vlasnica, Lumina foto studio',
     quote: "Medicus Studio je transformisao naš online portfolio u umetničko delo. Ne samo da sajt izgleda spektakularno, već je i broj upita za naše usluge porastao za 60%. Njihova sposobnost da spoje estetiku sa funkcionalnošću je bez premca.",
     stars: 5,
+    imageId: "client-jana-savic",
   },
   {
     id: 2,
@@ -18,6 +22,7 @@ const testimonials = [
     company: 'Osnivač, Urban Oasis Shop',
     quote: 'Naša online prodaja je porasla za 40% u prva tri meseca nakon redizajna. Sajt nije samo lepši, već je i korisničko iskustvo toliko intuitivno da su se stope konverzije drastično povećale. Apsolutna preporuka!',
     stars: 5,
+    imageId: "client-petar-petrovic",
   },
   {
     id: 3,
@@ -25,6 +30,7 @@ const testimonials = [
     company: 'CEO, HealthForward',
     quote: 'Njihova ekspertiza u zdravstvu je bila ključna. Kreirali su platformu koja ne samo da ispunjava stroge regulatorne zahteve, već i pruža pacijentima iskustvo koje uliva poverenje. Nadmašili su sva očekivanja.',
     stars: 5,
+    imageId: "client-ana-kovacevic",
   },
 ];
 
@@ -49,11 +55,19 @@ export default function TestimonialsSection() {
 
         <Carousel opts={{ loop: true }} className="w-full max-w-4xl mx-auto">
           <CarouselContent>
-            {testimonials.map((testimonial) => (
+            {testimonials.map((testimonial) => {
+              const image = PlaceHolderImages.find(img => img.id === testimonial.imageId);
+              return (
                 <CarouselItem key={testimonial.id}>
                   <div className="p-1">
                     <Card className="bg-background/80 border-border/50">
                       <CardContent className="p-8 md:p-12 flex flex-col items-center text-center">
+                        {image && (
+                          <Avatar className="w-24 h-24 mb-6 border-4 border-primary/50">
+                            <AvatarImage src={image.imageUrl} alt={image.description} />
+                            <AvatarFallback>{testimonial.name.charAt(0)}</AvatarFallback>
+                          </Avatar>
+                        )}
                         <StarRating rating={testimonial.stars} />
                         <blockquote className="mt-6 text-xl md:text-2xl font-medium leading-relaxed">
                           "{testimonial.quote}"
@@ -66,7 +80,8 @@ export default function TestimonialsSection() {
                     </Card>
                   </div>
                 </CarouselItem>
-              ))}
+              );
+            })}
           </CarouselContent>
           <CarouselPrevious className="left-[-50px] hidden md:inline-flex" />
           <CarouselNext className="right-[-50px] hidden md:inline-flex" />

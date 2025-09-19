@@ -43,22 +43,22 @@
       "imageHint": "tech startup"
     },
     {
-      "id": "client-jane-doe",
-      "description": "Photo of Jane Doe, owner of a photo studio",
-      "imageUrl": "https://picsum.photos/seed/janedoe/100/100",
+      "id": "client-jana-savic",
+      "description": "Photo of Jana Savić, a happy client",
+      "imageUrl": "https://images.unsplash.com/photo-1580489944761-15a19d654956?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3b21hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc1ODg3OTUwMnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "woman portrait"
     },
     {
-      "id": "client-john-smith",
-      "description": "Photo of John Smith, owner of an online shop",
-      "imageUrl": "https://picsum.photos/seed/johnsmith/100/100",
+      "id": "client-petar-petrovic",
+      "description": "Photo of Petar Petrović, a happy client",
+      "imageUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtYW4lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NTg4Nzk1MzF8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "man portrait"
     },
     {
-      "id": "client-samantha-ray",
-      "description": "Photo of Samantha Ray, CEO",
-      "imageUrl": "https://picsum.photos/seed/samantharay/100/100",
-      "imageHint": "woman business"
+      "id": "client-ana-kovacevic",
+      "description": "Photo of Ana Kovačević, a happy client",
+      "imageUrl": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3b21hbiUyMGJ1c2luZXNzfGVufDB8fHx8MTc1ODg3OTU1N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "business woman"
     },
     {
       "id": "team-djordje",
