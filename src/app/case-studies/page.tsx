@@ -83,14 +83,13 @@ export default function CaseStudiesPage() {
               <motion.div
                 className="relative aspect-video rounded-2xl p-6"
                 style={{ perspective: '1000px' }}
+                initial={{ rotateY: -15, rotateX: 10, scale: 0.9, opacity: 0 }}
+                whileInView={{ rotateY: 0, rotateX: 0, scale: 1, opacity: 1 }}
+                transition={{ type: 'spring', stiffness: 100, damping: 20 }}
+                viewport={{ once: true, amount: 0.5 }}
               >
                   <Card
                       className="w-full h-full bg-background/50 shadow-2xl overflow-hidden flex flex-col"
-                      initial={{ rotateY: -15, rotateX: 10, scale: 0.9, opacity: 0 }}
-                      whileInView={{ rotateY: 0, rotateX: 0, scale: 1, opacity: 1 }}
-                      transition={{ type: 'spring', stiffness: 100, damping: 20 }}
-                      viewport={{ once: true, amount: 0.5 }}
-                      as={motion.div}
                   >
                       {/* Header */}
                       <div className="flex justify-between items-center p-3 border-b border-border/50 bg-card/30">
