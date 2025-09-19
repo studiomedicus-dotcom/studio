@@ -6,12 +6,14 @@ import PricingSection from '@/components/sections/pricing-section';
 import CaseStudiesPreview from '@/components/sections/case-studies-preview';
 import WorkProcessSection from '@/components/sections/work-process-section';
 import AwardsPreviewSection from '@/components/sections/awards-preview-section';
+import StatsSection from '@/components/sections/stats-section';
 
 export default function Home() {
   return (
     <div className="flex flex-col">
       <HeroSection />
       <TrustedBySection />
+      <StatsSection />
       <PortfolioSection />
       <WorkProcessSection />
       <AwardsPreviewSection />
