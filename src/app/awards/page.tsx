@@ -27,10 +27,10 @@ const awards = [
     logo: null
   },
   {
-    provider: 'Adobe',
-    name: 'Creativity Award',
+    provider: 'Figma',
+    name: 'Design Innovation Award',
     year: '2022',
-    story: 'Adobe je prepoznao našu sposobnost da spojimo umetnost i tehnologiju. Nagrađeni smo za projekat koji je redefinisao vizuelno pripovedanje u digitalnom prostoru, stvarajući nezaboravno iskustvo.',
+    story: 'Priznati za inovativnu upotrebu Figninih alata u kreiranju složenih sistema za dizajn i prototipova koji su transformisali saradnju u timu.',
     logo: null
   }
 ];
@@ -50,11 +50,16 @@ const cardVariants = {
   }),
 };
 
-const AdobeLogo = () => (
-    <svg viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" className="h-full w-full object-contain">
-        <path d="M19.332 24H23.5L15 0L6.5 24H10.671L12.112 19.818H17.888L19.332 24ZM15 5.5L16.888 16.909H13.112L15 5.5Z" fill="#FF0000"/>
+const FigmaLogo = () => (
+    <svg viewBox="0 0 24 36" fill="none" xmlns="http://www.w3.org/2000/svg" className="h-full w-full object-contain">
+        <path d="M12 27a9 9 0 01-9-9v9h9z" fill="#0ACF83"></path>
+        <path d="M3 18a9 9 0 019-9h0a9 9 0 019 9v0a9 9-0 01-9 9h0a9 9 0 01-9-9z" fill="#A259FF"></path>
+        <path d="M3 9a9 9 0 019-9h0a9 9 0 019 9v0a9 9 0 01-9 9h-9V9z" fill="#F24E1E"></path>
+        <path d="M12 9a9 9 0 019 9v9a9 9 0 01-9-9V9z" fill="#FF7262"></path>
+        <path d="M12 0a9 9 0 019 9h-9V0z" fill="#1ABCFE"></path>
     </svg>
 );
+
 
 const GoogleCloudLogo = () => (
     <svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" className="h-full w-full object-contain">
@@ -64,8 +69,8 @@ const GoogleCloudLogo = () => (
 
 const LogoComponent = ({ provider, logoUrl }: { provider: string, logoUrl: string | null }) => {
     let logo;
-    if (provider === 'Adobe') {
-        logo = <AdobeLogo />;
+    if (provider === 'Figma') {
+        logo = <FigmaLogo />;
     } else if (provider === 'Google Cloud') {
         logo = <GoogleCloudLogo />;
     } else if (logoUrl) {
