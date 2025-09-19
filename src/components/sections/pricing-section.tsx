@@ -6,7 +6,7 @@ import { Check } from 'lucide-react';
 const packages = [
   {
     name: 'Startup',
-    price: '700€',
+    price: '300€',
     description: 'lansiranje Vaše vizije sa stilom.',
     features: ['Web sajt do 5 stranica', 'Dizajniran za mobilne uređaje', 'Optimizovan za pretraživače', 'Mesec dana podrške'],
     isHighlighted: false,
@@ -15,7 +15,7 @@ const packages = [
   },
   {
     name: 'Profesional',
-    price: '1500€',
+    price: '500€',
     description: 'Transformacija Vašeg biznisa u lidera.',
     features: ['Web sajt do 10 stranica', 'Unikatan vizuelni identitet', 'Napredna SEO strategija', 'Integracija e-trgovine', '3 meseca prioritetne podrške'],
     isHighlighted: true,
@@ -24,7 +24,7 @@ const packages = [
   },
   {
     name: 'Enterprise',
-    price: '3500€',
+    price: '700€',
     description: 'Rešenje bez kompromisa, za one koji teže vrhu.',
     features: ['Neograničene mogućnosti', 'Posvećeni tim eksperata', 'Kompletan razvoj brenda', 'Stalno partnerstvo i podrška'],
     isHighlighted: false,
