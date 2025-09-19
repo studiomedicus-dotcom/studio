@@ -25,39 +25,59 @@ const TypingEffect = () => {
   return <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground md:text-xl">{displayedText}<span className="animate-ping">|</span></p>;
 };
 
+const AuroraBackground = () => (
+    <motion.div 
+        className="absolute inset-0 z-0 overflow-hidden"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1.5 }}
+    >
+        <div className="absolute inset-0 bg-background" />
+        <motion.div
+            className="absolute top-[-30%] left-[-20%] h-[60%] w-[60%] rounded-full bg-primary/10 filter blur-[150px]"
+            animate={{ 
+                scale: [1, 1.1, 1, 1.2, 1],
+                x: [0, 50, 0, -50, 0],
+                y: [0, -50, 50, 0, 0],
+            }}
+            transition={{
+                duration: 60,
+                repeat: Infinity,
+                ease: 'easeInOut'
+            }}
+        />
+        <motion.div
+            className="absolute bottom-[-30%] right-[-20%] h-[70%] w-[70%] rounded-full bg-secondary/15 filter blur-[180px]"
+            animate={{ 
+                scale: [1, 1.2, 1, 1.1, 1],
+                x: [0, -70, 0, 70, 0],
+                y: [0, 70, -70, 0, 0],
+            }}
+            transition={{
+                duration: 70,
+                repeat: Infinity,
+                ease: 'easeInOut',
+                delay: 10
+            }}
+        />
+        <motion.div
+            className="absolute top-1/2 left-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 border border-border/10 rounded-full"
+            animate={{ rotate: 360 }}
+            transition={{ duration: 80, repeat: Infinity, ease: 'linear' }}
+        />
+        <motion.div 
+            className="absolute top-1/2 left-1/2 h-[700px] w-[700px] -translate-x-1/2 -translate-y-1/2 border border-border/5 rounded-full"
+            animate={{ rotate: -360 }}
+            transition={{ duration: 120, repeat: Infinity, ease: 'linear' }}
+        />
+    </motion.div>
+);
+
 
 export default function HeroSection() {
   return (
     <section className="relative flex h-[calc(100vh-5rem)] min-h-[700px] items-center justify-center overflow-hidden">
-        {/* Background Animation */}
-        <div className="absolute inset-0 z-0">
-            <div className="absolute inset-0 bg-background" />
-            <motion.div 
-                className="absolute top-1/4 left-1/4 h-64 w-64 bg-primary/5 rounded-full filter blur-2xl"
-                animate={{ scale: [1, 1.5, 1], x: [-50, 50, -50], rotate: [0, 180, 360] }}
-                transition={{ duration: 40, repeat: Infinity, ease: "easeInOut" }}
-            />
-            <motion.div 
-                className="absolute bottom-1/4 right-1/4 h-80 w-80 bg-secondary/10 rounded-full filter blur-3xl"
-                animate={{ scale: [1, 1.2, 1], y: [50, -50, 50], rotate: [0, -180, -360] }}
-                transition={{ duration: 50, repeat: Infinity, ease: "easeInOut", delay: 5 }}
-            />
-             <motion.div 
-                className="absolute top-1/2 left-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 border border-border/10 rounded-full"
-                animate={{ rotate: 360 }}
-                transition={{ duration: 60, repeat: Infinity, ease: 'linear' }}
-            />
-             <motion.div 
-                className="absolute top-1/2 left-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 border border-border/5 rounded-full"
-                animate={{ rotate: -360 }}
-                transition={{ duration: 80, repeat: Infinity, ease: 'linear' }}
-            />
-             <motion.div 
-                className="absolute top-1/3 left-1/2 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 border border-border/5 rounded-full"
-                animate={{ rotate: 360 }}
-                transition={{ duration: 100, repeat: Infinity, ease: 'linear' }}
-            />
-        </div>
+      <AuroraBackground />
 
       <div className="container relative z-10 mx-auto px-4 text-center">
         <motion.div
