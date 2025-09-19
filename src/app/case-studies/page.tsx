@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { ArrowRight, Zap, Target, BarChart } from 'lucide-react';
+import { ArrowRight, Zap, Target, BarChart, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Card, CardContent } from '@/components/ui/card';
@@ -14,6 +14,7 @@ const studies = [
     solution: 'U potpunosti smo redizajnirali arhitekturu sajta koristeći Next.js App Router za optimalno rutiranje i performanse. Iskoristili smo snagu React Server Components za brzo iscrtavanje i smanjenje JavaScript-a na klijentu. Korisnički interfejs je izgrađen sa ShadCN komponentama za konzistentnost i dostupnost, dok su fluidne animacije, kreirane pomoću Framer Motion-a, doprinele modernom i intuitivnom iskustvu.',
     result: '40% više zakazanih termina online. 60% manje pritužbi korisnika. Beskrajno više zadovoljnih osmeha.',
     tags: ['Zdravstvo', 'UX/UI Redizajn', 'Next.js'],
+    link: 'https://medicareturkey.net',
   },
   {
     client: 'Bushwick Tea',
@@ -22,6 +23,7 @@ const studies = [
     solution: 'Razvili smo potpuno prilagođenu Shopify temu od nule koristeći Liquid, HTML i CSS, što nam je omogućilo potpunu kreativnu kontrolu. Implementirali smo bogate mikro-interakcije koristeći JavaScript kako bismo poboljšali korisničko iskustvo. Optimizovali smo performanse sajta za munjevito učitavanje, što je ključno za e-trgovinu, i integrisali smo različite sisteme plaćanja za globalnu dostupnost.',
     result: '55% veća stopa konverzije. 30% veća vrednost porudžbine. Brend koji se voli.',
     tags: ['E-commerce', 'Shopify', 'Brendiranje'],
+    link: 'https://bushwicktea.com',
   },
 ];
 
@@ -64,6 +66,7 @@ export default function CaseStudiesPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.6, delay: index * 0.2 }}
+              whileHover={{ y: -5 }}
             >
             <Card className="bg-card/40 backdrop-blur-lg border-border/30 overflow-hidden transition-all duration-300 hover:border-primary/50">
                 <CardContent className="p-8 md:p-12">
@@ -94,6 +97,13 @@ export default function CaseStudiesPage() {
                             <p className="text-muted-foreground mt-1">{study.result}</p>
                             </div>
                         </div>
+                        </div>
+                        <div className="mt-8">
+                           <Button asChild>
+                             <a href={study.link} target="_blank" rel="noopener noreferrer">
+                               Posetite sajt <ExternalLink className="ml-2 w-4 h-4" />
+                             </a>
+                           </Button>
                         </div>
                     </div>
                 </CardContent>
