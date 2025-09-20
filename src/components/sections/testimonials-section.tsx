@@ -23,7 +23,7 @@ const testimonials = [
     id: 3,
     name: 'Michael Chen',
     company: 'CEO, Luxe Audio',
-    quote: 'Njihova stručnost u oblasti zdravstva bila je presudna. Kreirali su platformu koja ne samo da ispunjava stroge regulatorne zahteve, već i pacijentima pruža iskustvo koje uliva poverenje. Nadmašili su sva očekivanja.',
+    quote: 'Medicus Studio je uspeo da pretoči suštinu našeg brenda u digitalno iskustvo. Zvuk nikada nije izgledao ovako dobro. Dizajn sajta je elegantan, moderan i savršeno odražava premium kvalitet naših proizvoda.',
     stars: 5,
   },
 ];
