@@ -34,6 +34,7 @@ const GridBackground = () => {
       clientX,
       clientY,
     }: MouseEvent) {
+      if (!currentTarget) return;
       let { left, top } = currentTarget.getBoundingClientRect();
 
       mouseX.set(clientX - left);
