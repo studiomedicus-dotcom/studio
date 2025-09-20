@@ -95,40 +95,43 @@ export default function Header() {
   
   const mobileMenuVariants = {
     open: {
-      clipPath: `circle(150% at 90% -10%)`,
-      transition: {
-        type: 'spring',
-        stiffness: 20,
-        restDelta: 2,
-      },
+      opacity: 1,
+      transition: { duration: 0.4, ease: 'easeInOut' },
     },
     closed: {
-      clipPath: `circle(0% at 90% -10%)`,
-      transition: {
-        delay: 0.3,
-        type: 'spring',
-        stiffness: 400,
-        damping: 40,
-      },
+      opacity: 0,
+      transition: { duration: 0.4, ease: 'easeInOut', delay: 0.5 },
     },
   };
   
+  const navContainerVariants = {
+    open: {
+      transition: { staggerChildren: 0.08, delayChildren: 0.2 },
+    },
+    closed: {
+      transition: { staggerChildren: 0.05, staggerDirection: -1 },
+    },
+  };
+
   const navItemVariants = {
     open: {
       y: 0,
       opacity: 1,
       transition: {
-        y: { stiffness: 1000, velocity: -100 },
+        type: 'spring',
+        stiffness: 150,
+        damping: 20,
       },
     },
     closed: {
-      y: 50,
+      y: 30,
       opacity: 0,
       transition: {
-        y: { stiffness: 1000 },
+        duration: 0.2,
       },
     },
   };
+
 
   return (
     <header className={cn(`sticky top-0 z-50 transition-all duration-300`, isScrolled || isMenuOpen ? 'bg-background/80 backdrop-blur-lg border-b border-border' : 'bg-transparent')}>
@@ -148,7 +151,7 @@ export default function Header() {
        <AnimatePresence>
         {isMenuOpen && (
            <motion.div 
-            className="fixed top-0 left-0 right-0 bottom-0 z-40 bg-background/95 backdrop-blur-xl md:hidden"
+            className="fixed top-0 left-0 right-0 bottom-0 z-40 bg-background/95 backdrop-blur-xl md:hidden flex flex-col items-center justify-center"
             initial="closed"
             animate="open"
             exit="closed"
@@ -156,10 +159,7 @@ export default function Header() {
           >
             <motion.div 
               className="flex flex-col h-full items-center justify-center"
-              variants={{
-                open: { transition: { staggerChildren: 0.07, delayChildren: 0.2 } },
-                closed: { transition: { staggerChildren: 0.05, staggerDirection: -1 } },
-              }}
+              variants={navContainerVariants}
             >
               <nav className="flex flex-col items-center gap-8 text-2xl font-medium">
                 {navItems.map(item => (
