@@ -46,7 +46,7 @@ export async function sendEmail(prevState: FormState, formData: FormData): Promi
   try {
     await resend.emails.send({
       from: 'Medicus Studio <onboarding@resend.dev>',
-      to: 'medicusstudio@gmail.com',
+      to: 'studiomedicus@gmail.com',
       subject: `Nova poruka od ${name}` + (packageName ? ` - Paket ${packageName}` : ''),
       reply_to: email,
       react: ContactTemplate({ name, email, phone, message, packageName: packageName || undefined }),
