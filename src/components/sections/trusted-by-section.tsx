@@ -3,17 +3,17 @@
 import { motion } from 'framer-motion';
 
 const logos = [
-  { name: 'QuantumLeap' },
-  { name: 'Stellar Solutions' },
-  { name: 'Nexus Innovations' },
-  { name: 'Apex Dynamics' },
-  { name: 'Zenith Corp' },
-  { name: 'Momentum' },
+  { name: 'Intel' },
+  { name: 'Spotify' },
+  { name: 'Honda' },
+  { name: 'Petronas' },
+  { name: 'Airbnb' },
+  { name: 'Microsoft' },
 ];
 
 const LogoContainer = ({ name }: { name: string }) => (
   <div className="flex-shrink-0 w-40 flex items-center justify-center">
-    <span className="text-xl font-semibold text-muted-foreground/60 hover:text-foreground transition-colors duration-300">{name}</span>
+    <span className="text-2xl font-bold text-muted-foreground/60 hover:text-foreground transition-colors duration-300">{name}</span>
   </div>
 );
 
