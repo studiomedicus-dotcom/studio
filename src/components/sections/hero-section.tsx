@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { motion, useMotionTemplate, useMotionValue } from 'framer-motion';
 import { ArrowDown } from 'lucide-react';
-import { useEffect, useState, MouseEvent } from 'react';
+import { useEffect, useState, MouseEvent, useMemo } from 'react';
 
 const TypingEffect = () => {
   const text = "Stvaramo digitalna remek-dela koja ne samo da izgledaju izvanredno, već i besprekorno funkcionišu.";
@@ -24,6 +24,46 @@ const TypingEffect = () => {
 
   return <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground md:text-xl">{displayedText}<span className="animate-ping">|</span></p>;
 };
+
+const Particles = ({ count = 100 }) => {
+  const particles = useMemo(() => {
+    return Array.from({ length: count }).map((_, i) => ({
+      id: i,
+      x: Math.random() * 100,
+      y: Math.random() * 100,
+      size: Math.random() * 2 + 1,
+      duration: Math.random() * 15 + 15,
+    }));
+  }, [count]);
+
+  return (
+    <div className="absolute inset-0 z-0 overflow-hidden">
+      {particles.map((p) => (
+        <motion.div
+          key={p.id}
+          className="absolute rounded-full bg-primary/40"
+          style={{
+            left: `${p.x}%`,
+            top: `${p.y}%`,
+            width: p.size,
+            height: p.size,
+          }}
+          animate={{
+            x: [0, (Math.random() - 0.5) * 200, 0],
+            y: [0, (Math.random() - 0.5) * 200, 0],
+          }}
+          transition={{
+            duration: p.duration,
+            repeat: Infinity,
+            repeatType: 'reverse',
+            ease: 'easeInOut',
+          }}
+        />
+      ))}
+    </div>
+  );
+};
+
 
 const GridBackground = () => {
     let mouseX = useMotionValue(0);
@@ -46,6 +86,7 @@ const GridBackground = () => {
         className="absolute inset-0 z-0 bg-background"
         onMouseMove={handleMouseMove}
     >
+        <Particles />
         <motion.div
             className="pointer-events-none absolute -inset-px rounded-lg transition duration-300"
             style={{
@@ -58,17 +99,6 @@ const GridBackground = () => {
             `,
             }}
         />
-        <div className="absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]"></div>
-        <div 
-            className="absolute inset-0 bg-[size:32px_32px] opacity-10"
-            style={{
-                backgroundImage: 'radial-gradient(circle at center, hsl(var(--primary)), transparent 1px)',
-                maskImage: 'radial-gradient(ellipse at center, white 0%, transparent 100%)'
-            }}
-        />
-        <div className="absolute inset-0 z-[-1] bg-[radial-gradient(circle_at_center,hsl(var(--primary)/0.15),transparent_25%)]" />
-
-        <div className="absolute inset-0 z-[-2] animate-[spin_12s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,hsl(var(--primary)/0.2)_0%,#0A0B0D_50%,hsl(var(--primary)/0.2)_100%)]" />
     </div>
   )
 }
