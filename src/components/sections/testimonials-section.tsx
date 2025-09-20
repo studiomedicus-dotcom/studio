@@ -9,7 +9,7 @@ const testimonials = [
     id: 1,
     name: 'John Smith',
     company: 'Direktor, Medicare Clinic',
-    quote: "Medicus Studio je transformisao naš online portfolio u pravo umetničko delo. Ne samo da sajt izgleda spektakularno, već se i broj upita za naše usluge povećao za 60%. Njihova sposobnost da spoje estetiku sa funkcionalnošću je bez premca.",
+    quote: "Tim iz Medicus Studija je pokazao izuzetno razumevanje za specifičnosti medicinske industrije. Redizajnirani sajt ne samo da izgleda profesionalno i moderno, već je i značajno pojednostavio proces zakazivanja za naše pacijente. Povećanje broja online zakazanih termina od 40% govori samo za sebe. Topla preporuka.",
     stars: 5,
   },
   {
