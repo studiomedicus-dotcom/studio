@@ -8,22 +8,22 @@ const testimonials = [
   {
     id: 1,
     name: 'John Smith',
-    company: 'Owner, Lumina Photo Studio',
-    quote: "Medicus Studio transformed our online portfolio into a work of art. Not only does the site look spectacular, but the number of inquiries for our services has increased by 60%. Their ability to combine aesthetics with functionality is second to none.",
+    company: 'Vlasnik, Lumina Photo Studio',
+    quote: "Medicus Studio je transformisao naš online portfolio u pravo umetničko delo. Ne samo da sajt izgleda spektakularno, već se i broj upita za naše usluge povećao za 60%. Njihova sposobnost da spoje estetiku sa funkcionalnošću je bez premca.",
     stars: 5,
   },
   {
     id: 2,
     name: 'Emily White',
-    company: 'Founder, Urban Oasis Shop',
-    quote: 'Our online sales grew by 40% in the first three months after the redesign. The site is not only more beautiful, but the user experience is so intuitive that conversion rates have increased dramatically. Absolute recommendation!',
+    company: 'Osnivač, Urban Oasis Shop',
+    quote: 'Naša online prodaja je porasla za 40% u prva tri meseca nakon redizajna. Sajt nije samo lepši, već je korisničko iskustvo toliko intuitivno da su se stope konverzije dramatično povećale. Apsolutna preporuka!',
     stars: 5,
   },
   {
     id: 3,
     name: 'Michael Chen',
     company: 'CEO, HealthForward',
-    quote: 'Their expertise in healthcare was crucial. They created a platform that not only meets strict regulatory requirements, but also provides patients with an experience that inspires confidence. They exceeded all expectations.',
+    quote: 'Njihova stručnost u oblasti zdravstva bila je presudna. Kreirali su platformu koja ne samo da ispunjava stroge regulatorne zahteve, već i pacijentima pruža iskustvo koje uliva poverenje. Nadmašili su sva očekivanja.',
     stars: 5,
   },
 ];
