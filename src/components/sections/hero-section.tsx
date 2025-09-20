@@ -2,9 +2,9 @@
 
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { motion, useMotionTemplate, useMotionValue } from 'framer-motion';
 import { ArrowDown } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, MouseEvent } from 'react';
 
 const TypingEffect = () => {
   const text = "Stvaramo digitalna remek-dela koja ne samo da izgledaju izvanredno, već i besprekorno funkcionišu.";
@@ -25,59 +25,57 @@ const TypingEffect = () => {
   return <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground md:text-xl">{displayedText}<span className="animate-ping">|</span></p>;
 };
 
-const AuroraBackground = () => (
-    <motion.div 
-        className="absolute inset-0 z-0 overflow-hidden"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1.5 }}
-    >
-        <div className="absolute inset-0 bg-background" />
-        <motion.div
-            className="absolute top-[-30%] left-[-20%] h-[60%] w-[60%] rounded-full bg-primary/5 filter blur-[150px] opacity-50"
-            animate={{ 
-                scale: [1, 1.1, 1, 1.2, 1],
-                x: [0, 50, 0, -50, 0],
-                y: [0, -50, 50, 0, 0],
-            }}
-            transition={{
-                duration: 60,
-                repeat: Infinity,
-                ease: 'easeInOut'
-            }}
-        />
-        <motion.div
-            className="absolute bottom-[-30%] right-[-20%] h-[70%] w-[70%] rounded-full bg-secondary/10 filter blur-[180px] opacity-50"
-            animate={{ 
-                scale: [1, 1.2, 1, 1.1, 1],
-                x: [0, -70, 0, 70, 0],
-                y: [0, 70, -70, 0, 0],
-            }}
-            transition={{
-                duration: 70,
-                repeat: Infinity,
-                ease: 'easeInOut',
-                delay: 10
-            }}
-        />
-        <motion.div
-            className="absolute top-1/2 left-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 border border-border/5 rounded-full"
-            animate={{ rotate: 360 }}
-            transition={{ duration: 80, repeat: Infinity, ease: 'linear' }}
-        />
-        <motion.div 
-            className="absolute top-1/2 left-1/2 h-[700px] w-[700px] -translate-x-1/2 -translate-y-1/2 border border-border/5 rounded-full"
-            animate={{ rotate: -360 }}
-            transition={{ duration: 120, repeat: Infinity, ease: 'linear' }}
-        />
-    </motion.div>
-);
+const GridBackground = () => {
+    let mouseX = useMotionValue(0);
+    let mouseY = useMotionValue(0);
 
+    function handleMouseMove({
+      currentTarget,
+      clientX,
+      clientY,
+    }: MouseEvent) {
+      let { left, top } = currentTarget.getBoundingClientRect();
+
+      mouseX.set(clientX - left);
+      mouseY.set(clientY - top);
+    }
+
+  return (
+    <div 
+        className="absolute inset-0 z-0 bg-background"
+        onMouseMove={handleMouseMove}
+    >
+        <motion.div
+            className="pointer-events-none absolute -inset-px rounded-lg transition duration-300"
+            style={{
+            background: useMotionTemplate`
+                radial-gradient(
+                600px circle at ${mouseX}px ${mouseY}px,
+                rgba(166, 153, 209, 0.1),
+                transparent 80%
+                )
+            `,
+            }}
+        />
+        <div className="absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]"></div>
+        <div 
+            className="absolute inset-0 bg-[size:32px_32px] opacity-10"
+            style={{
+                backgroundImage: 'radial-gradient(circle at center, hsl(var(--primary)), transparent 1px)',
+                maskImage: 'radial-gradient(ellipse at center, white 0%, transparent 100%)'
+            }}
+        />
+        <div className="absolute inset-0 z-[-1] bg-[radial-gradient(circle_at_center,hsl(var(--primary)/0.15),transparent_25%)]" />
+
+        <div className="absolute inset-0 z-[-2] animate-[spin_12s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,hsl(var(--primary)/0.2)_0%,#0A0B0D_50%,hsl(var(--primary)/0.2)_100%)]" />
+    </div>
+  )
+}
 
 export default function HeroSection() {
   return (
     <section className="relative flex h-[calc(100vh-4rem)] md:h-[calc(100vh-5rem)] min-h-[600px] md:min-h-[700px] items-center justify-center overflow-hidden">
-      <AuroraBackground />
+      <GridBackground />
 
       <div className="container relative z-10 mx-auto px-4 text-center">
         <motion.div
