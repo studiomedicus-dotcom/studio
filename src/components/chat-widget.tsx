@@ -1,25 +1,77 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Bot, X, Send, User } from 'lucide-react';
+import { Bot, X, Send, User, MessageSquare } from 'lucide-react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from './ui/card';
+import { Card, CardContent, CardFooter, CardHeader } from './ui/card';
 import { ScrollArea } from './ui/scroll-area';
-import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
+import { Avatar, AvatarFallback } from './ui/avatar';
 import { aiChatSupport, AiChatSupportInput } from '@/ai/flows/ai-chat-support';
+import { cn } from '@/lib/utils';
 
 type Message = {
   role: 'user' | 'assistant';
   content: string;
 };
 
+const ChatBubble = ({ message }: { message: Message }) => {
+  const isUser = message.role === 'user';
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.3 }}
+      className={cn('flex items-end gap-2', isUser ? 'justify-end' : 'justify-start')}
+    >
+      {!isUser && (
+        <Avatar className="h-8 w-8">
+          <AvatarFallback>
+            <Bot className="h-5 w-5" />
+          </AvatarFallback>
+        </Avatar>
+      )}
+      <div
+        className={cn(
+          'max-w-[80%] rounded-2xl px-4 py-3 text-sm shadow-md',
+          isUser
+            ? 'rounded-br-none bg-primary text-primary-foreground'
+            : 'rounded-bl-none bg-muted'
+        )}
+      >
+        {message.content}
+      </div>
+      {isUser && (
+        <Avatar className="h-8 w-8">
+          <AvatarFallback>
+            <User className="h-5 w-5" />
+          </AvatarFallback>
+        </Avatar>
+      )}
+    </motion.div>
+  );
+};
+
+
 export default function ChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const scrollAreaRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (isOpen) {
+       setMessages([{ role: 'assistant', content: 'Pozdrav! Ja sam AI asistent Medicus Studija. Kako vam mogu pomoći danas u vezi sa našim uslugama web dizajna?' }]);
+    }
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (scrollAreaRef.current) {
+      scrollAreaRef.current.scrollTo({ top: scrollAreaRef.current.scrollHeight, behavior: 'smooth' });
+    }
+  }, [messages, isLoading]);
 
   const handleSend = async () => {
     if (input.trim() === '') return;
@@ -46,68 +98,82 @@ export default function ChatWidget() {
   return (
     <>
       <div className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-50">
-        <Button size="icon" className="rounded-full h-14 w-14 md:h-16 md:w-16 shadow-lg" onClick={() => setIsOpen(!isOpen)}>
-          {isOpen ? <X className="h-7 w-7 md:h-8 md:w-8" /> : <Bot className="h-7 w-7 md:h-8 md:w-8" />}
-        </Button>
+        <motion.div
+            animate={{ scale: [1, 1.1, 1] }}
+            transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+        >
+            <Button size="icon" className="rounded-full h-16 w-16 shadow-2xl" onClick={() => setIsOpen(!isOpen)}>
+            <AnimatePresence>
+                {isOpen ? (
+                <motion.div key="x" initial={{ rotate: -90, scale: 0 }} animate={{ rotate: 0, scale: 1 }} exit={{ rotate: 90, scale: 0 }}>
+                    <X className="h-8 w-8" />
+                </motion.div>
+                ) : (
+                <motion.div key="bot" initial={{ rotate: 90, scale: 0 }} animate={{ rotate: 0, scale: 1 }} exit={{ rotate: -90, scale: 0 }}>
+                    <MessageSquare className="h-8 w-8" />
+                </motion.div>
+                )}
+            </AnimatePresence>
+            </Button>
+        </motion.div>
       </div>
 
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 50, scale: 0.9 }}
+            initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 50, scale: 0.9 }}
-            transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-            className="fixed bottom-20 right-4 md:bottom-24 md:right-6 z-50 w-[calc(100vw-2rem)] max-w-[350px]"
+            exit={{ opacity: 0, y: 20, scale: 0.95 }}
+            transition={{ type: 'spring', stiffness: 300, damping: 25 }}
+            className="fixed bottom-24 right-4 md:right-6 z-50 w-[calc(100vw-2rem)] max-w-sm"
           >
-            <Card className="h-[500px] flex flex-col shadow-2xl">
-              <CardHeader className="flex-row items-center gap-3">
-                <Avatar>
-                  <AvatarFallback><Bot/></AvatarFallback>
-                </Avatar>
-                <div>
-                    <CardTitle>AI Podrška</CardTitle>
-                    <p className="text-sm text-muted-foreground">Kako vam mogu pomoći danas?</p>
+            <Card className="h-[60vh] max-h-[700px] flex flex-col shadow-2xl rounded-2xl overflow-hidden">
+              <CardHeader className="bg-background/80 backdrop-blur-sm border-b">
+                <div className="flex items-center gap-3">
+                    <Avatar className="border-2 border-primary/50">
+                        <AvatarFallback className="bg-transparent"><Bot className="text-primary"/></AvatarFallback>
+                    </Avatar>
+                    <div>
+                        <h3 className="font-bold text-lg">AI Podrška</h3>
+                        <p className="text-sm text-muted-foreground">Online</p>
+                    </div>
                 </div>
               </CardHeader>
-              <CardContent className="flex-grow p-0">
-                <ScrollArea className="h-full p-4">
-                  <div className="space-y-4">
-                    {messages.map((message, index) => (
-                      <div key={index} className={`flex items-start gap-3 ${message.role === 'user' ? 'justify-end' : ''}`}>
-                        {message.role === 'assistant' && <Avatar><AvatarFallback><Bot/></AvatarFallback></Avatar>}
-                        <div className={`rounded-lg p-3 max-w-[80%] ${message.role === 'user' ? 'bg-primary text-primary-foreground' : 'bg-muted'}`}>
-                          <p className="text-sm">{message.content}</p>
-                        </div>
-                         {message.role === 'user' && <Avatar><AvatarFallback><User/></AvatarFallback></Avatar>}
-                      </div>
-                    ))}
-                    {isLoading && (
-                        <div className="flex items-start gap-3">
-                            <Avatar><AvatarFallback><Bot/></AvatarFallback></Avatar>
-                            <div className="rounded-lg p-3 bg-muted">
-                                <div className="flex gap-1.5 items-center">
-                                    <span className="h-2 w-2 rounded-full bg-slate-400 animate-bounce [animation-delay:-0.3s]"></span>
-                                    <span className="h-2 w-2 rounded-full bg-slate-400 animate-bounce [animation-delay:-0.15s]"></span>
-                                    <span className="h-2 w-2 rounded-full bg-slate-400 animate-bounce"></span>
+              <CardContent className="flex-grow p-0 overflow-hidden">
+                 <ScrollArea className="h-full" ref={scrollAreaRef}>
+                    <div className="p-4 space-y-5">
+                        <AnimatePresence>
+                        {messages.map((message, index) => (
+                            <ChatBubble key={index} message={message} />
+                        ))}
+                        </AnimatePresence>
+                        {isLoading && (
+                            <div className="flex items-end gap-2">
+                                <Avatar className="h-8 w-8"><AvatarFallback><Bot className="h-5 w-5"/></AvatarFallback></Avatar>
+                                <div className="rounded-2xl rounded-bl-none px-4 py-3 bg-muted shadow-md">
+                                    <div className="flex gap-1.5 items-center">
+                                        <span className="h-2 w-2 rounded-full bg-slate-400 animate-bounce [animation-delay:-0.3s]"></span>
+                                        <span className="h-2 w-2 rounded-full bg-slate-400 animate-bounce [animation-delay:-0.15s]"></span>
+                                        <span className="h-2 w-2 rounded-full bg-slate-400 animate-bounce"></span>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                    )}
-                  </div>
-                </ScrollArea>
+                        )}
+                    </div>
+                 </ScrollArea>
               </CardContent>
-              <CardFooter className="p-4">
+              <CardFooter className="p-3 border-t bg-background/80 backdrop-blur-sm">
                 <div className="flex w-full items-center space-x-2">
                   <Input
                     type="text"
-                    placeholder="Pitajte o našim uslugama..."
+                    placeholder="Postavite pitanje..."
+                    className="flex-1 bg-transparent border-0 focus-visible:ring-0 focus-visible:ring-offset-0"
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
-                    onKeyPress={(e) => e.key === 'Enter' && handleSend()}
+                    onKeyPress={(e) => e.key === 'Enter' && !isLoading && handleSend()}
                     disabled={isLoading}
                   />
-                  <Button type="submit" onClick={handleSend} disabled={isLoading} size="icon">
+                  <Button type="submit" onClick={handleSend} disabled={isLoading} size="icon" className="rounded-full">
                     <Send className="h-4 w-4" />
                   </Button>
                 </div>
