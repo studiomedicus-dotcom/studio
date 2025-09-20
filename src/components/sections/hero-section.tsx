@@ -26,6 +26,12 @@ const TypingEffect = () => {
 };
 
 const Particles = ({ count = 100 }) => {
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+  
   const particles = useMemo(() => {
     return Array.from({ length: count }).map((_, i) => ({
       id: i,
@@ -35,6 +41,10 @@ const Particles = ({ count = 100 }) => {
       duration: Math.random() * 15 + 15,
     }));
   }, [count]);
+
+  if (!isMounted) {
+    return null;
+  }
 
   return (
     <div className="absolute inset-0 z-0 overflow-hidden">
