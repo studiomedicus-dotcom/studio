@@ -16,7 +16,15 @@ const contactSchema = z.object({
   packageName: z.string().optional().nullable()
 });
 
-export async function sendEmail(prevState: any, formData: FormData) {
+export type FormState = {
+  errors: {
+    [key: string]: string[] | undefined;
+  } | undefined,
+  success: boolean,
+  redirectUrl?: string
+}
+
+export async function sendEmail(prevState: FormState, formData: FormData): Promise<FormState> {
   const validatedFields = contactSchema.safeParse({
     name: formData.get('name'),
     email: formData.get('email'),
@@ -29,6 +37,7 @@ export async function sendEmail(prevState: any, formData: FormData) {
   if (!validatedFields.success) {
     return {
       errors: validatedFields.error.flatten().fieldErrors,
+      success: false
     };
   }
   
@@ -48,13 +57,16 @@ export async function sendEmail(prevState: any, formData: FormData) {
     return {
       errors: {
         _form: ['Došlo je do greške prilikom slanja emaila. Molimo pokušajte ponovo kasnije.']
-      }
+      },
+      success: false
     };
   }
 
-  if (fromContact === 'true') {
-    redirect('/thank-you?fromContact=true');
-  } else {
-    redirect('/thank-you');
+  const redirectUrl = fromContact === 'true' ? '/thank-you?fromContact=true' : '/thank-you';
+  
+  return {
+    errors: undefined,
+    success: true,
+    redirectUrl: redirectUrl
   }
 }

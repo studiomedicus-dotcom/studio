@@ -1,17 +1,18 @@
 'use client';
 
-import { useActionState } from 'react';
+import { useActionState, useEffect } from 'react';
 import { useFormStatus } from 'react-dom';
-import { sendEmail } from '@/app/actions';
-import { useEffect } from 'react';
+import { sendEmail, type FormState } from '@/app/actions';
 import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
+import { useRouter } from 'next/navigation';
 
-const initialState = {
-  errors: {},
+const initialState: FormState = {
+  errors: undefined,
+  success: false,
 };
 
 function SubmitButton() {
@@ -26,8 +27,14 @@ function SubmitButton() {
 export function ContactForm({ fromContact = false, packageName }: { fromContact?: boolean; packageName?: string }) {
   const [state, formAction] = useActionState(sendEmail, initialState);
   const { toast } = useToast();
+  const router = useRouter();
 
   useEffect(() => {
+    if (state.success && state.redirectUrl) {
+      router.push(state.redirectUrl);
+      return;
+    }
+    
     const errorMessages = Object.values(state?.errors || {}).flat().join('\n');
     if (errorMessages) {
       toast({
@@ -36,7 +43,7 @@ export function ContactForm({ fromContact = false, packageName }: { fromContact?
         variant: 'destructive',
       });
     }
-  }, [state, toast]);
+  }, [state, toast, router]);
 
   return (
     <form action={formAction} className="space-y-6">
