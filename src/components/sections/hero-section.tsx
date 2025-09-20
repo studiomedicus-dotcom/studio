@@ -2,9 +2,9 @@
 
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { motion, useMotionTemplate, useMotionValue } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { ArrowDown } from 'lucide-react';
-import { useEffect, useState, MouseEvent, useMemo } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 
 const TypingEffect = () => {
   const text = "Stvaramo digitalna remek-dela koja ne samo da izgledaju izvanredno, već i besprekorno funkcionišu.";
@@ -66,39 +66,19 @@ const Particles = ({ count = 100 }) => {
 
 
 const GridBackground = () => {
-    let mouseX = useMotionValue(0);
-    let mouseY = useMotionValue(0);
-
-    function handleMouseMove({
-      currentTarget,
-      clientX,
-      clientY,
-    }: MouseEvent) {
-      if (!currentTarget) return;
-      let { left, top } = currentTarget.getBoundingClientRect();
-
-      mouseX.set(clientX - left);
-      mouseY.set(clientY - top);
-    }
-
   return (
-    <div 
-        className="absolute inset-0 z-0 bg-background"
-        onMouseMove={handleMouseMove}
-    >
-        <Particles />
-        <motion.div
-            className="pointer-events-none absolute -inset-px rounded-lg transition duration-300"
-            style={{
-            background: useMotionTemplate`
-                radial-gradient(
-                600px circle at ${mouseX}px ${mouseY}px,
-                rgba(166, 153, 209, 0.1),
-                transparent 80%
-                )
-            `,
-            }}
-        />
+    <div className="absolute inset-0 z-0 bg-background">
+      <Particles />
+      <div
+        className="pointer-events-none absolute inset-0 flex items-center justify-center bg-background [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]"
+      ></div>
+       <div
+        className="pointer-events-none absolute inset-0 h-full w-full bg-background"
+        style={{
+          background:
+            'radial-gradient(circle at center, rgba(166, 153, 209, 0.15), transparent 50%)',
+        }}
+      />
     </div>
   )
 }
